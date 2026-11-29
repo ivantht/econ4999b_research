@@ -115,6 +115,15 @@ body {
   vertical-align: top;
 }
 
+#tbl-wgi-aspects th,
+#tbl-wgi-aspects td {
+  padding: 0.6em 0.5em !important;
+}
+
+#tbl-wgi-aspects tbody tr:not(:last-child) td {
+  border-bottom: 1px solid #000;
+}
+
 .quarto-float-caption,
 .channels-figure figcaption {
   color: #000;
