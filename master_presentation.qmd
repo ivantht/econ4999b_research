@@ -76,21 +76,37 @@ format:
 #conclusion .point-label { position: absolute; top: -20px; left: 24px; padding: 6px 20px; border-radius: 24px; background: var(--orange-bright); color: #fff; font-weight: 700; }
 #conclusion .point-label p { margin: 0; }
 
-/* ---- correlation grid ---- */
+/* ---- correlation slide ---- */
 .corr-grid-page { display: flex !important; flex-direction: column; }
 .corr-grid-page > h2 { margin-bottom: 8px; font-size: 40px; line-height: 1.1; }
 .corr-grid-page > .eq-note { margin: 0 0 4px; padding-left: 16px; color: #4a6473; font-size: 0.55em; font-style: italic; line-height: 1.14; }
 .corr-grid-page > .eq-note p { margin: 0; }
-.corr-grid-page > .corr-grid {
+
+.corr-grid-page > .corr-layout {
   flex: 0 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px 12px;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0 22px;
+  align-items: start;
+  min-height: 0;
 }
-.corr-grid-page > .corr-grid p { margin: 0; text-align: center; font-size: 0.44em; line-height: 1.1; color: #33505f; }
-.corr-grid-page > .corr-grid img { display: block; height: 176px; width: auto; max-width: 100%; margin: 0 auto; }
-.corr-grid-page > .corr-grid strong { color: var(--navy); }
-.corr-grid-page > ul.takeaway { flex: 0 0 auto; margin: 4px 0 0 34px; padding-left: 0; font-size: 0.94em; line-height: 1.15; }
+
+.corr-grid-page .corr-figure { margin: 0; }
+.corr-grid-page .corr-figure img { display: block; margin: 0 auto; height: 348px; width: auto; max-width: 100%; }
+.corr-grid-page .corr-figure p { margin: 2px 0 0; text-align: center; font-size: 0.52em; line-height: 1.15; color: #33505f; }
+.corr-grid-page .corr-figure strong { color: var(--navy); }
+
+.corr-grid-page .corr-table { margin: 0; }
+.corr-grid-page .corr-table table { width: 100%; border-collapse: collapse; font-size: 0.64em; line-height: 1.2; }
+.corr-grid-page .corr-table th,
+.corr-grid-page .corr-table td { padding: 2px 8px; border-bottom: 1px solid var(--line); }
+.corr-grid-page .corr-table th { background: var(--navy); color: #fff; font-weight: 700; text-align: left; }
+.corr-grid-page .corr-table th:last-child,
+.corr-grid-page .corr-table td:last-child { text-align: right; }
+.corr-grid-page .corr-table tbody tr:first-child td { font-weight: 700; color: var(--navy); background: #eaf1f8; }
+.corr-grid-page .corr-table .table-note { margin-top: 4px; font-size: 0.78em; line-height: 1.15; }
+
+.corr-grid-page > ul.takeaway { flex: 0 0 auto; margin: 6px 0 0 34px; padding-left: 0; font-size: 0.94em; line-height: 1.15; }
 .corr-grid-page > ul.takeaway li { margin-bottom: 2px; }
 </style>
 
@@ -444,41 +460,28 @@ Annual correlation of standardized GPR with the change in log REER (vertical axi
 
 :::
 
-::: {.corr-grid}
-::: {.corr-cell}
+::: {.corr-layout}
+::: {.corr-figure}
 ![](output/figures/corr_annual_emerging_va.png)
 
 **Voice and accountability** — r = 0.484
 :::
 
-::: {.corr-cell}
-![](output/figures/corr_annual_emerging_pv.png)
+::: {.corr-table}
+**Correlation by WGI aspect**
 
-**Political stability** — r = 0.407
+| Aspect | r |
+|:-------|--------:|
+| Voice and accountability | 0.484 |
+| Political stability | 0.407 |
+| Rule of law | 0.381 |
+| Regulatory quality | 0.360 |
+| Control of corruption | 0.331 |
+| Government effectiveness | 0.260 |
+
+::: {.table-note}
+Pearson r across 15 emerging economies between each country's GPR–REER correlation and its average WGI score.
 :::
-
-::: {.corr-cell}
-![](output/figures/corr_annual_emerging_ge.png)
-
-**Government effectiveness** — r = 0.260
-:::
-
-::: {.corr-cell}
-![](output/figures/corr_annual_emerging_rq.png)
-
-**Regulatory quality** — r = 0.360
-:::
-
-::: {.corr-cell}
-![](output/figures/corr_annual_emerging_rl.png)
-
-**Rule of law** — r = 0.381
-:::
-
-::: {.corr-cell}
-![](output/figures/corr_annual_emerging_cc.png)
-
-**Control of corruption** — r = 0.331
 :::
 :::
 
