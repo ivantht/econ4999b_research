@@ -75,6 +75,23 @@ format:
 #conclusion .stacked-point ol { margin: 0; padding-left: 1.5em; }
 #conclusion .point-label { position: absolute; top: -20px; left: 24px; padding: 6px 20px; border-radius: 24px; background: var(--orange-bright); color: #fff; font-weight: 700; }
 #conclusion .point-label p { margin: 0; }
+
+/* ---- correlation grid ---- */
+.corr-grid-page { display: flex !important; flex-direction: column; }
+.corr-grid-page > h2 { margin-bottom: 8px; font-size: 40px; line-height: 1.1; }
+.corr-grid-page > .eq-note { margin: 0 0 4px; padding-left: 16px; color: #4a6473; font-size: 0.55em; font-style: italic; line-height: 1.14; }
+.corr-grid-page > .eq-note p { margin: 0; }
+.corr-grid-page > .corr-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 12px;
+}
+.corr-grid-page > .corr-grid p { margin: 0; text-align: center; font-size: 0.44em; line-height: 1.1; color: #33505f; }
+.corr-grid-page > .corr-grid img { display: block; height: 176px; width: auto; max-width: 100%; margin: 0 auto; }
+.corr-grid-page > .corr-grid strong { color: var(--navy); }
+.corr-grid-page > ul.takeaway { flex: 0 0 auto; margin: 4px 0 0 34px; padding-left: 0; font-size: 0.94em; line-height: 1.15; }
+.corr-grid-page > ul.takeaway li { margin-bottom: 2px; }
 </style>
 
 ECON 4999B
@@ -417,6 +434,58 @@ $X_{i,t}$: controls in year $t$ (policy rate, inflation, oil price, EPU: annual 
 <ul class="takeaway">
 <li>There is a very significant drag of GPR on REER in annual, but we do not see WGI playing any roles in this case</li>
 <li>We argue that the interaction variable is highly correlated with the control variable</li>
+</ul>
+
+## Correlation: GPR–REER vs Average WGI {.corr-grid-page #corr-annual-emerging}
+
+::: {.eq-note}
+
+Annual correlation of standardized GPR with the change in log REER (vertical axis) against each country's average WGI score (horizontal axis), 15 emerging economies. One point per country; grey line is the fitted line.
+
+:::
+
+::: {.corr-grid}
+::: {.corr-cell}
+![](output/figures/corr_annual_emerging_va.png)
+
+**Voice and accountability** — r = 0.484
+:::
+
+::: {.corr-cell}
+![](output/figures/corr_annual_emerging_pv.png)
+
+**Political stability** — r = 0.407
+:::
+
+::: {.corr-cell}
+![](output/figures/corr_annual_emerging_ge.png)
+
+**Government effectiveness** — r = 0.260
+:::
+
+::: {.corr-cell}
+![](output/figures/corr_annual_emerging_rq.png)
+
+**Regulatory quality** — r = 0.360
+:::
+
+::: {.corr-cell}
+![](output/figures/corr_annual_emerging_rl.png)
+
+**Rule of law** — r = 0.381
+:::
+
+::: {.corr-cell}
+![](output/figures/corr_annual_emerging_cc.png)
+
+**Control of corruption** — r = 0.331
+:::
+:::
+
+<ul class="takeaway">
+<li>We see that there is an obvious correlation between interaction variable and REER, but it is not shown up in the regression</li>
+<li>We hypothesise that it is highly correlated with the controlled variable</li>
+<li>We found that Debt to GDP is highly correlated</li>
 </ul>
 
 ## Channel 1 - Model 2 {.channel-1-page #channel-1-model-2}

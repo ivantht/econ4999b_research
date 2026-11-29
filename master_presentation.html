@@ -1681,6 +1681,16 @@ margin-right: 0; }
 .result-overview .chip.weak { background:#c99a2e; }
 .result-overview .ov-legend { margin:8px 0 0; font-size:0.68em; color:#4a6473; }
 .result-overview .overview-takeaway { margin:8px 0 0; padding:8px 14px; border-left:6px solid var(--orange); background:#eaf1f8; font-size:0.78em; line-height:1.25; }
+.corr-grid-page { display:flex !important; flex-direction:column; }
+.corr-grid-page > h2 { margin-bottom:8px; font-size:40px; line-height:1.1; }
+.corr-grid-page > .eq-note { margin:0 0 4px; padding-left:16px; color:#4a6473; font-size:0.55em; font-style:italic; line-height:1.14; }
+.corr-grid-page > .eq-note p { margin:0; }
+.corr-grid-page > .corr-grid { flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:4px 12px; }
+.corr-grid-page > .corr-grid p { margin:0; text-align:center; font-size:0.44em; line-height:1.1; color:#33505f; }
+.corr-grid-page > .corr-grid img { display:block; height:176px; width:auto; max-width:100%; margin:0 auto; }
+.corr-grid-page > .corr-grid strong { color:var(--navy); }
+.corr-grid-page > ul.takeaway { flex:0 0 auto; margin:4px 0 0 34px; padding-left:0; font-size:0.94em; line-height:1.15; }
+.corr-grid-page > ul.takeaway li { margin-bottom:2px; }
 </style>
 </head>
 <body class="quarto-light">
@@ -2029,6 +2039,44 @@ November 2026</p>
 <ul class="takeaway">
 <li>There is a very significant drag of GPR on REER in annual, but we do not see WGI playing any roles in this case</li>
 <li>We argue that the interaction variable is highly correlated with the control variable</li>
+</ul>
+</section>
+
+<section id="corr-annual-emerging" class="slide level2 corr-grid-page">
+<h2>Correlation: GPR–REER vs Average WGI</h2>
+<div class="eq-note">
+<p>Annual correlation of standardized GPR with the change in log REER (vertical axis) against each country's average WGI score (horizontal axis), 15 emerging economies. One point per country; grey line is the fitted line.</p>
+</div>
+<div class="corr-grid">
+<div class="corr-cell">
+<p><img src="output/figures/corr_annual_emerging_va.png" alt="Voice and accountability, emerging economies, r = 0.484"/></p>
+<p><strong>Voice and accountability</strong> — r = 0.484</p>
+</div>
+<div class="corr-cell">
+<p><img src="output/figures/corr_annual_emerging_pv.png" alt="Political stability, emerging economies, r = 0.407"/></p>
+<p><strong>Political stability</strong> — r = 0.407</p>
+</div>
+<div class="corr-cell">
+<p><img src="output/figures/corr_annual_emerging_ge.png" alt="Government effectiveness, emerging economies, r = 0.260"/></p>
+<p><strong>Government effectiveness</strong> — r = 0.260</p>
+</div>
+<div class="corr-cell">
+<p><img src="output/figures/corr_annual_emerging_rq.png" alt="Regulatory quality, emerging economies, r = 0.360"/></p>
+<p><strong>Regulatory quality</strong> — r = 0.360</p>
+</div>
+<div class="corr-cell">
+<p><img src="output/figures/corr_annual_emerging_rl.png" alt="Rule of law, emerging economies, r = 0.381"/></p>
+<p><strong>Rule of law</strong> — r = 0.381</p>
+</div>
+<div class="corr-cell">
+<p><img src="output/figures/corr_annual_emerging_cc.png" alt="Control of corruption, emerging economies, r = 0.331"/></p>
+<p><strong>Control of corruption</strong> — r = 0.331</p>
+</div>
+</div>
+<ul class="takeaway">
+<li>We see that there is an obvious correlation between interaction variable and REER, but it is not shown up in the regression</li>
+<li>We hypothesise that it is highly correlated with the controlled variable</li>
+<li>We found that Debt to GDP is highly correlated</li>
 </ul>
 </section>
 <section id="channel-1-model-2" class="slide level2 channel-1-page">
