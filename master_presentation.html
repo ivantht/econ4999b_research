@@ -941,13 +941,13 @@ display: flex !important;
 flex-direction: column;
 }
 .channel-1-page > h2 {
-margin-bottom: 10px;
+margin-bottom: 8px;
 font-size: 40px;
 line-height: 1.1;
 }
 .channel-1-page > .title-eq {
-margin: 0 0 10px;
-padding: 8px 16px;
+margin: 0 0 8px;
+padding: 4px 16px;
 border-left: 6px solid var(--orange);
 background: #eaf1f8;
 line-height: 1.15;
@@ -964,16 +964,16 @@ white-space: nowrap;
 }
 .channel-1-page > .title-eq > p:first-child,
 .channel-1-page > .title-eq > p:first-child .math.display {
-font-size: 0.88em;
+font-size: 0.84em;
 line-height: 1.1;
 }
 .channel-1-page > .eq-note {
-margin: -4px 0 6px;
+margin: -2px 0 3px;
 padding-left: 16px;
 color: #4a6473;
-font-size: 0.6em;
+font-size: 0.55em;
 font-style: italic;
-line-height: 1.2;
+line-height: 1.14;
 }
 .channel-1-page > .eq-note p {
 margin: 0;
@@ -989,8 +989,8 @@ font-size: 1em;
 }
 .channel-1-page > .table-area th,
 .channel-1-page > .table-area td {
-padding: 6px 6px;
-line-height: 1.2;
+padding: 4px 6px;
+line-height: 1.1;
 text-align: center;
 }
 .channel-1-page > .table-area th:first-child,
@@ -1003,18 +1003,34 @@ color: #4a6473;
 font-size: 0.85em;
 }
 .channel-1-page > .table-area .table-note {
-margin-top: 10px;
-font-size: 0.95em;
+margin-top: 6px;
+font-size: 0.9em;
 }
 .channel-1-page > ul.takeaway {
 flex: 0 0 auto;
-margin: 10px 0 0 34px;
+margin: 6px 0 0 34px;
 padding-left: 0;
-font-size: 0.74em;
-line-height: 1.25;
+font-size: 0.98em;
+line-height: 1.15;
 }
 .channel-1-page > ul.takeaway li {
-margin-bottom: 4px;
+margin-bottom: 2px;
+}
+#channel-1-model-2 > .title-eq > p:first-child {
+font-size: 0.78em;
+}
+#channel-1-model-2 > .eq-note {
+font-size: 0.52em;
+}
+#channel-1-model-2 > .table-area th,
+#channel-1-model-2 > .table-area td {
+padding: 2px 6px;
+}
+#channel-1-model-2 > .table-area .table-note {
+margin-top: 4px;
+}
+#channel-1-model-2 > ul.takeaway {
+font-size: 0.94em;
 }
 #definition-of-geopolitical-risk-institutional-quality-and-exchange-rate > ul ul,
 #content > ul ul,
@@ -1079,15 +1095,31 @@ font-size: 0.82em;
 }
 .reveal .stacked-point {
 position: relative;
-margin: 40px 30px;
-padding: 34px 28px 20px;
+margin: 10px 30px;
+padding: 24px 26px 14px;
 border-radius: 7px;
-color: white;
-background: var(--navy);
-font-size: 0.85em;
+color: var(--navy);
+background: #eaf1f8;
+font-size: 0.88em;
+line-height: 1.18;
 }
 .reveal .stacked-point p {
 margin: 0;
+}
+.reveal .stacked-point ol {
+margin: 0;
+padding-left: 1.5em;
+}
+#conclusion {
+display: flex !important;
+flex-direction: column;
+justify-content: space-between;
+}
+
+#conclusion > h2 {
+font-size: 40px;
+line-height: 1.1;
+margin-bottom: 8px;
 }
 .reveal .point-label {
 position: absolute;
@@ -1629,6 +1661,27 @@ display: block;
 margin-left: auto;
 margin-right: 0; }
 </style>
+<style>
+.result-overview h2 { margin-bottom:14px; font-size:40px; line-height:1.1; }
+.result-overview .ov-lead { margin:0 0 20px; font-size:0.76em; font-style:italic; color:#4a6473; }
+.result-overview table.overview-matrix { width:100%; border-collapse:collapse; font-size:0.85em; line-height:1.22; }
+.result-overview table.overview-matrix th { background:var(--navy); color:#fff; font-weight:700; padding:7px 10px; text-align:left; vertical-align:bottom; }
+.result-overview table.overview-matrix th.cushion-col { background:var(--orange); }
+.result-overview table.overview-matrix td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+.result-overview table.overview-matrix tbody tr:nth-child(even) td:not(.cushion-col) { background:var(--pale); }
+.result-overview td.cushion-col { background:#fdf0e7; }
+.result-overview .stage { font-weight:700; color:var(--navy); white-space:nowrap; }
+.result-overview .outcome { color:#33505f; }
+.result-overview .sub { display:block; font-size:0.66em; font-weight:400; color:#5d7684; font-style:normal; }
+.result-overview .chip { display:inline-block; white-space:nowrap; min-width:1.5em; padding:0 0.35em; border-radius:3px; font-weight:700; text-align:center; color:#fff; }
+.result-overview .chip.up { background:#1d7a52; }
+.result-overview .chip.down { background:#0d4d6b; }
+.result-overview .chip.no { background:#a9b7c0; font-style:italic; }
+.result-overview .chip.warn { background:var(--orange-bright); }
+.result-overview .chip.weak { background:#c99a2e; }
+.result-overview .ov-legend { margin:8px 0 0; font-size:0.68em; color:#4a6473; }
+.result-overview .overview-takeaway { margin:8px 0 0; padding:8px 14px; border-left:6px solid var(--orange); background:#eaf1f8; font-size:0.78em; line-height:1.25; }
+</style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -1641,7 +1694,6 @@ margin-right: 0; }
 <p>ECON 4999B</p>
 <section id="geopolitical-risk-wgi-and-the-real-exchange-rate-1" class="title-slide slide level1 center">
 <h1>Geopolitical risk, WGI, and the real exchange rate</h1>
-<p><strong>Capital-flow volatility and the export channel</strong></p>
 <p>Research presentation<br>
 November 2026</p>
 </section>
@@ -1666,6 +1718,7 @@ November 2026</p>
 <ul>
 <li>we would like to capture the price movement between domestic and its trade partner</li>
 </ul></li>
+<li><strong>Country</strong>: Emerging Market only</li>
 </ul>
 </section>
 <section id="content" class="slide level2">
@@ -1718,13 +1771,11 @@ November 2026</p>
 </ul></li>
 <li><strong>Model 2: How does institutional quality affect exchange rate via public debt</strong>
 <ul>
-<li>First regress debt to GDP ratio on WGI, GPR and interaction term</li>
-<li>Then, regress real effective exchange rate on estimated debt to GDP ratio</li>
+<li>Regress debt to GDP ratio on WGI, GPR and interaction term</li>
 </ul></li>
 <li><strong>Model 3: How does institutional quality affect exchange rate via capital flow</strong>
 <ul>
-<li>First regress capital flow on WGI, GPR and interaction term</li>
-<li>Then, regress real effective exchange rate on estimated capital flow</li>
+<li>Regress capital flow on WGI, GPR and interaction term</li>
 </ul></li>
 </ul>
 </section>
@@ -1737,6 +1788,53 @@ November 2026</p>
 </ul></li>
 <li><strong>Model: extend on John Beirne model, we will include institutional quality in his model measuring how geopolitical risk affecting capital flow vol</strong></li>
 </ul>
+</section>
+
+<section id="result-overview" class="slide level2 result-overview">
+<h2>Result Overview</h2>
+<table class="overview-matrix">
+<thead>
+<tr>
+<th>Specification</th>
+<th>Outcome</th>
+<th>Institutional quality</th>
+<th>Geopolitical risk</th>
+<th class="cushion-col">Cushion (IQ &times; GPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="stage">Ch 1 &middot; Model 1<span class="sub">REER &mdash; M / Q / A</span></td>
+<td class="outcome">Change in log REER</td>
+<td><span class="chip up">+</span> GE, RQ <span class="sub">stronger currency</span></td>
+<td><span class="chip down">&#8722;</span> annual only <span class="sub">all six aspects</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 2<span class="sub">debt channel</span></td>
+<td class="outcome">Log REER via debt / GDP</td>
+<td><span class="chip up">+</span> GE <span class="sub">10.5**</span></td>
+<td><span class="chip down">&#8722;</span> 4 of 6 <span class="sub">to &#8722;6.2***</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 3<span class="sub">capital flow channel</span></td>
+<td class="outcome">Log REER via capital flow</td>
+<td><span class="chip down">&#8722;</span> VA, GE, CC <span class="sub">&#8722; = net inflow</span></td>
+<td><span class="chip no">none</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 2<span class="sub">volatility</span></td>
+<td class="outcome">SD of capital inflow</td>
+<td><span class="chip up">+</span> GE <span class="sub">Q and A, 10% monthly</span></td>
+<td><span class="chip down">&#8722;</span> annual <span class="sub">&#8722;0.33**</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+</tbody>
+</table>
+<p class="ov-legend"><span class="chip up">+</span> raises the outcome&nbsp;&nbsp;<span class="chip down">&#8722;</span> lowers it&nbsp;&nbsp;<span class="chip no">no cushion</span> interaction insignificant&nbsp;&nbsp;<span class="sub">** p &lt; 0.05, *** p &lt; 0.01</span></p>
+<p class="overview-takeaway"><strong>Takeaway:</strong> institutional quality and geopolitical risk each matter on their own, but the interaction does not deliver a robust cushion effect.</p>
 </section>
 
 <section id="channel-1-iq-on-reer" class="slide level2 channel-1-page">
@@ -1801,6 +1899,7 @@ November 2026</p>
 <ul class="takeaway">
 <li>From a monthly basis, we cannot find any significant result</li>
 <li>After analysing the data, we see that there should be a correlation for annual and quarterly data</li>
+<li>We observed that there is a slightly lagged effect for the data</li>
 </ul>
 </section>
 <section id="channel-1-iq-on-reer-quarterly" class="slide level2 channel-1-page">
@@ -1862,7 +1961,7 @@ November 2026</p>
 </table>
 <p class="table-note">1,104 country-quarters, 14 emerging economies, 2002-Q2–2022-Q1. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 </div>
-<ul class="takeaway" style="margin-top:4px; font-size:0.68em; line-height:1.18;">
+<ul class="takeaway">
 <li>From the result above, we can only conclude that better government effectiveness and regulatory quality will have a positive effect on exchange rate</li>
 <li>It does not explain the cushion effect of WGI</li>
 <li>We will proceed to annual data</li>
@@ -1991,7 +2090,7 @@ No control variables in this specification&nbsp;&nbsp;|&nbsp;&nbsp;<span class="
 </table>
 <p class="table-note">300 country-years, 15 emerging economies, 2002–2021. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 </div>
-<ul class="takeaway" style="margin-top:2px; font-size:0.64em; line-height:1.14;">
+<ul class="takeaway">
 <li>We can see that there is a significance in the interaction variable and GPR, but the result we have is not economically intuitive</li>
 <li>We argue that debt to GDP ratio only capture the public debt, the effect should be reflected in the private sector, therefore we measure capital flow which capture the private sector flow</li>
 </ul>
@@ -2055,7 +2154,7 @@ CF_{i,q}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\t
 </table>
 <p class="table-note">926 country-quarters, 16 emerging economies, 2000-Q2–2023-Q4. First stage: capital flow on GPR, WGI and the interaction, with lagged controls. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 </div>
-<ul class="takeaway" style="margin-top:5px; font-size:0.72em; line-height:1.2;">
+<ul class="takeaway">
 <li>A negative sign imply a higher inflow, we can see that better institutional quality will lead to more inflow</li>
 <li>But we do not see any cushion effect in here</li>
 </ul>
@@ -2119,7 +2218,7 @@ CFV_{i,t}={}&\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t-1}+\beta_3\left(WGI_{i,t-1}\
 </table>
 <p class="table-note">2,567 country-months, 14 emerging economies, February 2002–January 2022. Country fixed effects; country-clustered standard errors (14 clusters, 13 df). Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 </div>
-<ul class="takeaway" style="margin-top:5px; font-size:0.72em; line-height:1.2;">
+<ul class="takeaway">
 <li>We do not see any significant effect in monthly data</li>
 <li>We will proceed to analyse quarterly and annual data</li>
 </ul>
@@ -2183,7 +2282,7 @@ CFV_{i,q}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\
 </table>
 <p class="table-note">859 country-quarters, 14 emerging economies, 2002-Q2–2022-Q1. Country fixed effects; country-clustered standard errors (14 clusters, 13 df). Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 </div>
-<ul class="takeaway" style="margin-top:5px; font-size:0.72em; line-height:1.2;">
+<ul class="takeaway">
 <li>We do not see any significance in quarterly data on capital flow volatility in emerging markets</li>
 <li>We will proceed to annual data</li>
 </ul>
@@ -2247,26 +2346,79 @@ WGI is not lagged a full year: as it is fixed within the calendar year, the curr
 </table>
 <p class="table-note">204 country-years, 14 emerging economies, 2002–2021. Country fixed effects; country-clustered standard errors (14 clusters, 13 df). Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 </div>
+<ul class="takeaway">
+<li>We do see a higher capital inflow volatility for better government effectiveness and a lower capital inflow volatility for higher GPR</li>
+<li>We do not see any cushion effect in capital flow volatility in years with higher uncertainty</li>
+</ul>
+</section>
+<section id="result-overview-recap" class="slide level2 result-overview">
+<h2>Result Overview</h2>
+<table class="overview-matrix">
+<thead>
+<tr>
+<th>Specification</th>
+<th>Outcome</th>
+<th>Institutional quality</th>
+<th>Geopolitical risk</th>
+<th class="cushion-col">Cushion (IQ &times; GPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="stage">Ch 1 &middot; Model 1<span class="sub">REER &mdash; M / Q / A</span></td>
+<td class="outcome">Change in log REER</td>
+<td><span class="chip up">+</span> GE, RQ <span class="sub">stronger currency</span></td>
+<td><span class="chip down">&#8722;</span> annual only <span class="sub">all six aspects</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 2<span class="sub">debt channel</span></td>
+<td class="outcome">Log REER via debt / GDP</td>
+<td><span class="chip up">+</span> GE <span class="sub">10.5**</span></td>
+<td><span class="chip down">&#8722;</span> 4 of 6 <span class="sub">to &#8722;6.2***</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 3<span class="sub">capital flow channel</span></td>
+<td class="outcome">Log REER via capital flow</td>
+<td><span class="chip down">&#8722;</span> VA, GE, CC <span class="sub">&#8722; = net inflow</span></td>
+<td><span class="chip no">none</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 2<span class="sub">volatility</span></td>
+<td class="outcome">SD of capital inflow</td>
+<td><span class="chip up">+</span> GE <span class="sub">Q and A, 10% monthly</span></td>
+<td><span class="chip down">&#8722;</span> annual <span class="sub">&#8722;0.33**</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+</tbody>
+</table>
+<p class="ov-legend"><span class="chip up">+</span> raises the outcome&nbsp;&nbsp;<span class="chip down">&#8722;</span> lowers it&nbsp;&nbsp;<span class="chip no">no cushion</span> interaction insignificant&nbsp;&nbsp;<span class="sub">** p &lt; 0.05, *** p &lt; 0.01</span></p>
+<p class="overview-takeaway"><strong>Takeaway:</strong> institutional quality and geopolitical risk each matter on their own, but the interaction does not deliver a robust cushion effect.</p>
 </section>
 <section id="conclusion" class="slide level2">
 <h2>Conclusion</h2>
 <div class="stacked-point">
 <div class="point-label">
-<p>Buffering</p>
-</div>
-<p><strong>Model 1</strong>: GPR does not move log REER at average WGI. WGI itself is positive. The interaction is not a full-sample buffer.</p>
-</div>
-<div class="stacked-point">
-<div class="point-label">
 <p>Mechanisms</p>
 </div>
-<p><strong>Two channels</strong>: pooled volatility GPR is negative but clustered insignificant; emerging signs mix. On exports, WGI is negative and GPR is not.</p>
+<p><strong>Two channels</strong>: better institutional quality is associated with a stronger REER and larger net capital inflows, while higher geopolitical risk drags the REER and lowers capital flow volatility.</p>
 </div>
 <div class="stacked-point">
 <div class="point-label">
-<p>Robustness</p>
+<p>Cushion Effect</p>
 </div>
-<p><strong>Limits</strong>: Model 3 has five countries. Use clustered standard errors. The OECD portfolio series does not match the paper’s Table 1 vintage.</p>
+<p>We do see that government effectiveness and geopolitical risk are each significant on their own, but we do not see a cushion effect in terms of the exchange rate or the volatility of capital flows.</p>
+</div>
+<div class="stacked-point">
+<div class="point-label">
+<p>Possible Explanation</p>
+</div>
+<ol>
+<li>GPR may not be a good measure of country specific risk</li>
+<li>The data for emerging market is not complete</li>
+</ol>
 </div>
 </section>
 <section id="questions" class="slide level2 closing">

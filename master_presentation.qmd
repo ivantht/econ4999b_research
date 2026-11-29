@@ -13,11 +13,73 @@ format:
 ## Geopolitical risk, WGI, and the real exchange rate {.cover}
 
 ::: {.cover-content}
+<style>
+/* ---- shared rules for the result-table slides ---- */
+.channel-1-page { display: flex !important; flex-direction: column; }
+.channel-1-page > h2 { margin-bottom: 8px; font-size: 40px; line-height: 1.1; }
+.channel-1-page > .title-eq { margin: 0 0 8px; padding: 4px 16px; border-left: 6px solid var(--orange); background: #eaf1f8; line-height: 1.15; }
+.channel-1-page > .title-eq > p { margin: 0; }
+.channel-1-page > .title-eq .MathJax_Display,
+.channel-1-page > .title-eq mjx-container,
+.channel-1-page > .title-eq .math.display { margin: 0 !important; text-align: center !important; white-space: nowrap; }
+.channel-1-page > .title-eq > p:first-child,
+.channel-1-page > .title-eq > p:first-child .math.display { font-size: 0.84em; line-height: 1.1; }
+.channel-1-page > .eq-note { margin: -2px 0 3px; padding-left: 16px; color: #4a6473; font-size: 0.55em; font-style: italic; line-height: 1.14; }
+.channel-1-page > .eq-note p { margin: 0; }
+.channel-1-page > .table-area { flex: 0 0 auto; min-height: 0; padding-top: 0; font-size: 0.62em; }
+.channel-1-page > .table-area table { font-size: 1em; }
+.channel-1-page > .table-area th,
+.channel-1-page > .table-area td { padding: 4px 6px; line-height: 1.1; text-align: center; }
+.channel-1-page > .table-area th:first-child,
+.channel-1-page > .table-area td:first-child { text-align: left; white-space: nowrap; }
+.channel-1-page > .table-area .pv { color: #4a6473; font-size: 0.85em; }
+.channel-1-page > .table-area .table-note { margin-top: 6px; font-size: 0.9em; }
+.channel-1-page > ul.takeaway { flex: 0 0 auto; margin: 6px 0 0 34px; padding-left: 0; font-size: 0.98em; line-height: 1.15; }
+.channel-1-page > ul.takeaway li { margin-bottom: 2px; }
+#channel-1-model-2 > .title-eq > p:first-child { font-size: 0.78em; }
+#channel-1-model-2 > .eq-note { font-size: 0.52em; }
+#channel-1-model-2 > .table-area th,
+#channel-1-model-2 > .table-area td { padding: 2px 6px; }
+#channel-1-model-2 > .table-area .table-note { margin-top: 4px; }
+#channel-1-model-2 > ul.takeaway { font-size: 0.94em; }
+
+/* ---- result overview matrix ---- */
+.result-overview h2 { margin-bottom: 14px; font-size: 40px; line-height: 1.1; }
+.result-overview table.overview-matrix { width: 100%; border-collapse: collapse; font-size: 0.85em; line-height: 1.22; }
+.result-overview table.overview-matrix th { background: var(--navy); color: #fff; font-weight: 700; padding: 7px 10px; text-align: left; vertical-align: bottom; }
+.result-overview table.overview-matrix th.cushion-col { background: var(--orange); }
+.result-overview table.overview-matrix td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.result-overview table.overview-matrix tbody tr:nth-child(even) td:not(.cushion-col) { background: var(--pale); }
+.result-overview td.cushion-col { background: #fdf0e7; }
+.result-overview .stage { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.result-overview .outcome { color: #33505f; }
+.result-overview .sub { display: block; font-size: 0.66em; font-weight: 400; color: #5d7684; font-style: normal; }
+.result-overview .chip { display: inline-block; white-space: nowrap; min-width: 1.5em; padding: 0 0.35em; border-radius: 3px; font-weight: 700; text-align: center; color: #fff; }
+.result-overview .chip.up { background: #1d7a52; }
+.result-overview .chip.down { background: #0d4d6b; }
+.result-overview .chip.no { background: #a9b7c0; font-style: italic; }
+.result-overview .chip.warn { background: var(--orange-bright); }
+.result-overview .chip.weak { background: #c99a2e; }
+.result-overview .ov-legend { margin: 8px 0 0; font-size: 0.68em; color: #4a6473; }
+.result-overview .overview-takeaway { margin: 8px 0 0; padding: 8px 14px; border-left: 6px solid var(--orange); background: #eaf1f8; font-size: 0.78em; line-height: 1.25; }
+
+/* ---- conclusion ---- */
+#conclusion { display: flex !important; flex-direction: column; justify-content: space-between; }
+#conclusion > h2 { font-size: 40px; line-height: 1.1; margin-bottom: 8px; }
+#conclusion .stacked-point {
+  position: relative; margin: 10px 30px; padding: 24px 26px 14px;
+  border-radius: 7px; color: var(--navy); background: #eaf1f8;
+  font-size: 0.88em; line-height: 1.18;
+}
+#conclusion .stacked-point p { margin: 0; }
+#conclusion .stacked-point ol { margin: 0; padding-left: 1.5em; }
+#conclusion .point-label { position: absolute; top: -20px; left: 24px; padding: 6px 20px; border-radius: 24px; background: var(--orange-bright); color: #fff; font-weight: 700; }
+#conclusion .point-label p { margin: 0; }
+</style>
+
 ECON 4999B
 
 # Geopolitical risk, WGI, and the real exchange rate
-
-**Capital-flow volatility and the export channel**
 
 Research presentation  
 November 2026
@@ -26,7 +88,7 @@ November 2026
 ## Definition of Geopolitical Risk, Institutional Quality and Exchange Rate
 
 ::: {.question-banner}
-**Does WGI change how geopolitical risk moves the real exchange rate, and does that run through capital-flow volatility or exports?**
+**Can WGI serve as a cushion for the exchange rate under geopolitical uncertainty?**
 :::
 
 - **Geopolitical Risk**: armed conflict, terrorism, and tension between states — not general economic uncertainty
@@ -35,16 +97,16 @@ November 2026
   - we use the world governance index as a proxy of institutional quality
 - **Exchange rate**: real effective exchange rate
   - we would like to capture the price movement between domestic and its trade partner
+- **Country**: Emerging Market only
 
 ## Content
 
 - **Motivation**
 - **Transmission Channel**
-  - Channel 1: How IQ affect real effective exchange rate and via the channel of export
-  - Channel 2: How does IQ affect the stability of real effective exchange rate via volatility of capital flow
+  - Channel 1: How does IQ affect real effective exchange rate
+  - Channel 2: How does IQ affect the volatility of real effective exchange rate via capital flow
 - **Result Overview**
-- **Channel result**
-- **Robustness test - Subsample**
+- **Channel Detail**
 - **Conclusion**
 
 ## Motivation - Russia-Ukraine War
@@ -82,12 +144,11 @@ Georgia
 
 - **Model 1: How institutional quality affect exchange rate directly**
   - Real effective exchange rate directly regress on Institutional Quality, Geopolitical Risk and its interaction
-- **Model 2: How institutional quality affect exchange rate via nominal export**
-  - First regress nominal export on institutional quality, geopolitical risk and its interaction
-  - Then, regress real effective exchange rate on the estimated nominal export
-- **Model 3: How institutional quality affect exchange rate via real export**
-  - First regress real export on institutional quality, geopolitical risk and its interaction
-  - Then, regress real effective exchange rate on the estimated real export
+  - We will investigate Monthly, Quarterly, Annual
+- **Model 2: How does institutional quality affect exchange rate via public debt**
+  - Regress debt to GDP ratio on WGI, GPR and interaction term
+- **Model 3: How does institutional quality affect exchange rate via capital flow**
+  - Regress capital flow on WGI, GPR and interaction term
 
 ## Channel 2: How Institutional Quality affect Capital Flow Volatility
 
@@ -95,321 +156,700 @@ Georgia
   - We would like to rule out the possibility of managed flow such as Vietnam, therefore we will measure the vol. in capital flow instead
 - **Model: extend on John Beirne model, we will include institutional quality in his model measuring how geopolitical risk affecting capital flow vol**
 
-## Subsample design {#subsample-design-overview}
+## Result Overview {.result-overview #result-overview}
 
-::: {.title-eq}
-$$
-y_{i,t}^{j}=\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t-1}+\gamma'X_{i,t-1}+\delta_i+\varepsilon_{i,t}
-$$
-:::
+<table class="overview-matrix">
+<thead>
+<tr>
+<th>Specification</th>
+<th>Outcome</th>
+<th>Institutional quality</th>
+<th>Geopolitical risk</th>
+<th class="cushion-col">Cushion (IQ &times; GPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="stage">Ch 1 &middot; Model 1<span class="sub">REER &mdash; M / Q / A</span></td>
+<td class="outcome">Change in log REER</td>
+<td><span class="chip up">+</span> GE, RQ <span class="sub">stronger currency</span></td>
+<td><span class="chip down">&#8722;</span> annual only <span class="sub">all six aspects</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 2<span class="sub">debt channel</span></td>
+<td class="outcome">Log REER via debt / GDP</td>
+<td><span class="chip up">+</span> GE <span class="sub">10.5**</span></td>
+<td><span class="chip down">&#8722;</span> 4 of 6 <span class="sub">to &#8722;6.2***</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 3<span class="sub">capital flow channel</span></td>
+<td class="outcome">Log REER via capital flow</td>
+<td><span class="chip down">&#8722;</span> VA, GE, CC <span class="sub">&#8722; = net inflow</span></td>
+<td><span class="chip no">none</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 2<span class="sub">volatility</span></td>
+<td class="outcome">SD of capital inflow</td>
+<td><span class="chip up">+</span> GE <span class="sub">Q and A, 10% monthly</span></td>
+<td><span class="chip down">&#8722;</span> annual <span class="sub">&#8722;0.33**</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+</tbody>
+</table>
 
-::: {.eq-note}
-$y^{j}$: capital-flow volatility or log real exchange rate
-:::
+<p class="ov-legend"><span class="chip up">+</span> raises the outcome&nbsp;&nbsp;<span class="chip down">&#8722;</span> lowers it&nbsp;&nbsp;<span class="chip no">no cushion</span> interaction insignificant&nbsp;&nbsp;<span class="sub">** p &lt; 0.05, *** p &lt; 0.01</span></p>
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.finding-card}
-**Top and bottom groups**
+<p class="overview-takeaway"><strong>Takeaway:</strong> institutional quality and geopolitical risk each matter on their own, but the interaction does not deliver a robust cushion effect.</p>
 
-- **Sample**: 10 emerging economies with complete months
-- **Split**: top three and bottom three on each WGI aspect, 2000–2021 average
-- **Left out before ranking**: Indonesia, the Philippines, South Africa, Thailand, Ukraine
-:::
-:::
-
-::: {.column width="50%"}
-::: {.finding-card}
-**What is estimated**
-
-- **GPR**: standardized within country on the months in that regression
-- **WGI**: lagged score, not centered, so GPR is the effect at a score of zero
-:::
-:::
-:::
-
-## Net-export channel
-
-::: {.columns}
-::: {.column width="50%"}
-::: {.finding-card}
-::: {.card-label}
-Model 2 first stage
-:::
-
-**WGI and the nominal-export trend**
-
-- Rule of law on the log export trend is −2.03***
-- GPR and WGI × GPR are insignificant
-- Fitted export then enters the real-rate equation
-:::
-:::
-
-::: {.column width="50%"}
-::: {.finding-card}
-::: {.card-label}
-Models 2 and 3
-:::
-
-**Export to the real exchange rate**
-
-- Fitted nominal-export trend, rule of law: −0.155***
-- A higher fitted export trend depreciates log REER
-- Model 3 puts GPR, WGI, and the interaction only in the inflation and real-export first stages
-:::
-:::
-:::
-
-## Inflation results
-
-::: {.columns}
-::: {.column width="40%"}
-::: {.finding-card}
-::: {.card-label}
-Model 3, first stage
-:::
-
-**WGI, not GPR, lines up with inflation**
-
-- Political stability WGI −3.22**; government effectiveness −4.08*
-- GPR and WGI × GPR are insignificant
-- Five countries, 2006–01 to 2022–01
-:::
-:::
-
-::: {.column width="60%"}
-::: {.table-area}
-**Inflation, Model 3**
-
-| Variable | Political stability | Government effectiveness |
-|:-----------|:---------:|:---------:|
-| GPR | −0.062 | −0.029 |
-| WGI × GPR | 0.130 | −0.025 |
-| Controls | Yes | Yes |
-| Observations | 956 | 956 |
-
-::: {.table-note}
-Clustered standard errors by country. GPR, WGI, and the interaction are in this stage only. *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.10.
-:::
-:::
-:::
-:::
-
-## Real-export results
-
-::: {.columns}
-::: {.column width="40%"}
-::: {.finding-card}
-::: {.card-label}
-Model 3, first stage
-:::
-
-**WGI is negative on the real-export trend**
-
-- Rule of law −1.009***; control of corruption −1.004**
-- GPR and WGI × GPR are about zero
-- Within-country scores fell while export trends rose; not a causal cut in trade
-:::
-:::
-
-::: {.column width="60%"}
-::: {.table-area}
-**Real-export log trend, Model 3**
-
-| Variable | Rule of law | Control of corruption |
-|:-----------|:---------:|:---------:|
-| GPR | 0.000 | 0.008 |
-| WGI × GPR | −0.004 | −0.001 |
-| Controls | Yes | Yes |
-| Observations | 956 | 956 |
-
-::: {.table-note}
-Clustered standard errors by country. Chile, Hungary, India, Mexico, and Turkey. *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.10.
-:::
-:::
-:::
-:::
-
-## Interpreting the results
-
-::: {.stacked-point}
-::: {.point-label}
-Model 1
-:::
-**No GPR effect at average WGI**: GPR on log REER is about zero. WGI is positive. WGI × GPR is not a buffer in the full 27-country sample.
-:::
-
-::: {.stacked-point}
-::: {.point-label}
-Capital-flow volatility
-:::
-**Pooled GPR is negative, clustered insignificant**: the United States pulls the 24-country slope down. Among emerging markets the simple slope is about +0.06 and the country signs are mixed.
-:::
-
-::: {.stacked-point}
-::: {.point-label}
-Export channel
-:::
-**WGI, not GPR, lines up with exports**: rule of law on the real-export trend is −1.009***. GPR and the interaction stay near zero. That coefficient is the within-country decline in scores while export trends rose.
-:::
-
-## Subsample design
+## Channel 1: IQ on REER (Monthly) {.channel-1-page #channel-1-iq-on-reer}
 
 ::: {.title-eq}
 $$
 \begin{aligned}
-&y_{i,t}^{j}=\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t-1}+\beta_3(WGI_{i,t-1}\times GPR_{i,t}^{z})\\
-&+\gamma'X_{i,t-1}+\delta_i+\varepsilon_{i,t}
+\Delta \log REER_{i,t}={}&\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t-1}+\beta_3\left(WGI_{i,t-1}\times GPR_{i,t}^{z}\right)\\
+&+\gamma^{\prime}X_{i,t-1}+\delta_i+\varepsilon_{i,t}
 \end{aligned}
 $$
-
-$y^{j}$: capital-flow volatility or log real exchange rate
 :::
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.finding-card}
-**Top and bottom groups**
+::: {.eq-note}
 
-- **Sample**: 10 emerging economies with complete months
-- **Split**: top three and bottom three on each WGI aspect, 2000–2021 average
-- **Left out before ranking**: Indonesia, the Philippines, South Africa, Thailand, Ukraine
-:::
+$Y=\Delta \log REER_{i,t}$: monthly change in log REER&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,t}^{z}$: country-standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t-1}\times GPR_{i,t}^{z}$: interaction<br/>
+$X_{i,t-1}$: lagged controls (policy rate, inflation, oil price, VIX, EPU, financial development, debt/GDP)&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,t}$: country-clustered error
+
 :::
 
-::: {.column width="50%"}
-::: {.finding-card}
-**What is estimated**
+::: {.table-area}
 
-- **GPR**: standardized within country on the months in that regression
-- **WGI**: lagged score, not centered, so GPR is the effect at a score of zero
-- **WGI × GPR**: change in the GPR association for a one-point higher score
-:::
-:::
-:::
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, lagged</strong></td>
+<td>0.0020<br/><span class="pv">(0.455)</span></td>
+<td>0.0002<br/><span class="pv">(0.907)</span></td>
+<td>0.0033**<br/><span class="pv">(0.037)</span></td>
+<td>0.0041*<br/><span class="pv">(0.071)</span></td>
+<td>0.0014<br/><span class="pv">(0.658)</span></td>
+<td>0.0004<br/><span class="pv">(0.845)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>−0.0001<br/><span class="pv">(0.607)</span></td>
+<td>−0.0003<br/><span class="pv">(0.235)</span></td>
+<td>−0.0001<br/><span class="pv">(0.768)</span></td>
+<td>−0.0002<br/><span class="pv">(0.705)</span></td>
+<td>−0.0002<br/><span class="pv">(0.484)</span></td>
+<td>−0.0002<br/><span class="pv">(0.402)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>−0.0006*<br/><span class="pv">(0.059)</span></td>
+<td>−0.0004<br/><span class="pv">(0.378)</span></td>
+<td>−0.0002<br/><span class="pv">(0.671)</span></td>
+<td>−0.0000<br/><span class="pv">(0.940)</span></td>
+<td>−0.0003<br/><span class="pv">(0.403)</span></td>
+<td>−0.0004<br/><span class="pv">(0.431)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">3,315 country-months, 14 emerging economies, Feb 2002–Jan 2022. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 
-::: {.bottom-callout}
-**Two completed checks**: rank all ten; then remove China, rank the remaining nine again, and re-estimate the top three and bottom three. Country fixed effects. Controls are lagged one month.
-:::
-
-## How to read WGI × GPR
-
-::: {.columns}
-::: {.column width="50%"}
-::: {.finding-card}
-::: {.card-label}
-Exchange rate
-:::
-
-**Log real effective exchange rate**
-
-- **Negative**: a higher score, a weaker currency when GPR is higher
-- **Positive**: a higher score, a stronger currency when GPR is higher
-- About a 1 percent move for a coefficient of 0.01
-:::
-:::
-
-::: {.column width="50%"}
-::: {.finding-card}
-::: {.card-label}
-Capital-flow volatility
-:::
-
-**Three-month standard deviation of portfolio inflows**
-
-- **Negative**: a higher score, calmer inflows when GPR is higher
-- **Positive**: a higher score, more volatile inflows when GPR is higher
-- The unit is billion dollars
-:::
-:::
-:::
-
-::: {.bottom-callout}
-**Stars**: within standard errors. *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.10. Each group is three countries.
 :::
 
-## All ten: WGI × GPR
+<ul class="takeaway">
+<li>From a monthly basis, we cannot find any significant result</li>
+<li>After analysing the data, we see that there should be a correlation for annual and quarterly data</li>
+<li>We observed that there is a slightly lagged effect for the data</li>
+</ul>
 
-::: {.table-area .wide-table}
-**Top three and bottom three of the ten emerging economies**
+## Channel 1: IQ on REER (Quarterly) {.channel-1-page #channel-1-iq-on-reer-quarterly}
 
-| Aspect | Capital-flow Volatility, top | Capital-flow Volatility, bottom | Exchange Rate, top | Exchange Rate, bottom |
-|:-------|:--------:|:-----------:|:------:|:---------:|
-| Voice and accountability | 0.129 | −0.321 | −0.002 | −0.014** |
-| Political stability | 0.272 | −0.105 | 0.006 | −0.021*** |
-| Government effectiveness | −0.102 | 0.194 | −0.013 | −0.022* |
-| Regulatory quality | 0.042 | 1.137 | −0.011** | −0.017 |
-| Rule of law | 0.133 | 1.018 | −0.005 | 0.030* |
-| Control of corruption | −0.032 | −0.067 | 0.004 | 0.021** |
-
-::: {.table-note}
-Every WGI × GPR cell from the ten-economy top-and-bottom results. Within standard errors. No volatility interaction is significant. Exchange Rate is the log real effective exchange rate.
-:::
+::: {.title-eq}
+$$
+\begin{aligned}
+\Delta \log REER_{i,q-1}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\times GPR_{i,q}^{z}\right)\\
+&+\gamma^{\prime}X_{i,q-1}+\delta_i+\varepsilon_{i,q-1}
+\end{aligned}
+$$
 :::
 
-## China removed: WGI × GPR
+::: {.eq-note}
 
-::: {.table-area .wide-table}
-**China is removed, then the remaining nine are ranked again**
+$Y=\Delta \log REER_{i,q-1}$: previous quarter's change in log REER&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}$: institutional quality, lagged one quarter&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,q}^{z}$: country-standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}\times GPR_{i,q}^{z}$: interaction<br/>
+$X_{i,q-1}$: lagged controls (policy rate, inflation, oil price, VIX, EPU, financial development, debt/GDP)&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,q-1}$: country-clustered error
 
-| Aspect | Capital-flow Volatility, top | Capital-flow Volatility, bottom | Exchange Rate, top | Exchange Rate, bottom |
-|:-------|:--------:|:-----------:|:------:|:---------:|
-| Voice and accountability | 0.129 | 0.156 | −0.002 | −0.021** |
-| Political stability | 0.272 | −0.105 | 0.006 | −0.021*** |
-| Government effectiveness | −0.102 | −1.545*** | −0.013 | −0.043*** |
-| Regulatory quality | 0.042 | 0.406 | −0.011** | −0.019* |
-| Rule of law | 0.133 | 0.236 | −0.005 | 0.031** |
-| Control of corruption | −0.032 | −0.224 | 0.004 | 0.039*** |
-
-::: {.table-note}
-Top three are unchanged. New bottom three: voice and accountability, Malaysia, Türkiye, Colombia; government effectiveness, Colombia, Brazil, Mexico; regulatory quality, India, Brazil, Colombia; rule of law, Mexico, Colombia, Brazil; control of corruption, Mexico, India, Colombia. Political stability is unchanged.
-:::
 :::
 
-## What stays the same
+::: {.table-area}
 
-::: {.stacked-point}
-::: {.point-label}
-Exchange rate, low-score groups
-:::
-**Mostly not a buffer**: voice and accountability, political stability, and government effectiveness stay negative in the bottom three. A higher score goes with a weaker real exchange rate when GPR is higher.
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, lagged one quarter</strong></td>
+<td>0.0057<br/><span class="pv">(0.366)</span></td>
+<td>0.0002<br/><span class="pv">(0.943)</span></td>
+<td>0.0111**<br/><span class="pv">(0.022)</span></td>
+<td>0.0149**<br/><span class="pv">(0.044)</span></td>
+<td>0.0027<br/><span class="pv">(0.743)</span></td>
+<td>0.0062<br/><span class="pv">(0.364)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>−0.0013<br/><span class="pv">(0.341)</span></td>
+<td>−0.0010<br/><span class="pv">(0.399)</span></td>
+<td>−0.0011<br/><span class="pv">(0.551)</span></td>
+<td>−0.0024<br/><span class="pv">(0.213)</span></td>
+<td>−0.0014<br/><span class="pv">(0.267)</span></td>
+<td>−0.0016<br/><span class="pv">(0.196)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>0.0014<br/><span class="pv">(0.510)</span></td>
+<td>0.0013<br/><span class="pv">(0.403)</span></td>
+<td>−0.0010<br/><span class="pv">(0.739)</span></td>
+<td>0.0028<br/><span class="pv">(0.229)</span></td>
+<td>0.0016<br/><span class="pv">(0.453)</span></td>
+<td>0.0025<br/><span class="pv">(0.139)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">1,104 country-quarters, 14 emerging economies, 2002-Q2–2022-Q1. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
 :::
 
-::: {.stacked-point}
-::: {.point-label}
-Two positive exceptions
-:::
-**Rule of law and control of corruption**: the bottom-three exchange-rate interactions stay positive after China is removed, 0.031 and 0.039, both significant at the 5 percent level or better. A higher score goes with a stronger real exchange rate when GPR is higher.
+<ul class="takeaway">
+<li>From the result above, we can only conclude that better government effectiveness and regulatory quality will have a positive effect on exchange rate</li>
+<li>It does not explain the cushion effect of WGI</li>
+<li>We will proceed to annual data</li>
+</ul>
+
+## Channel 1: IQ on REER (Annual) {.channel-1-page #channel-1-iq-on-reer-annual}
+
+::: {.title-eq}
+$$
+\begin{aligned}
+\Delta \log REER_{i,t}={}&\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t}+\beta_3\left(WGI_{i,t}\times GPR_{i,t}^{z}\right)\\
+&+\gamma^{\prime}X_{i,t}+\delta_i+\varepsilon_{i,t}
+\end{aligned}
+$$
 :::
 
-::: {.stacked-point}
-::: {.point-label}
-What changes
-:::
-**Government effectiveness**: the bottom three become Colombia, Brazil, and Mexico. The exchange-rate interaction is −0.043 and the volatility interaction is −1.545, both significant at the 1 percent level. Regulatory quality in the new bottom three is −0.019, significant at the 10 percent level.
+::: {.eq-note}
+
+$Y=\Delta \log REER_{i,t}$: annual change in log REER&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t}$: institutional quality, current year&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,t}^{z}$: country-standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t}\times GPR_{i,t}^{z}$: interaction<br/>
+$X_{i,t}$: controls in year $t$ (policy rate, inflation, oil price, EPU: annual change; log VIX: annual mean; financial development, debt/GDP: annual change)&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,t}$: country-clustered error
+
 :::
 
-## Conclusion
+::: {.table-area}
 
-::: {.stacked-point}
-::: {.point-label}
-Buffering
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, current year</strong></td>
+<td>0.0288<br/><span class="pv">(0.151)</span></td>
+<td>0.0051<br/><span class="pv">(0.720)</span></td>
+<td>0.0206<br/><span class="pv">(0.149)</span></td>
+<td>0.0407*<br/><span class="pv">(0.056)</span></td>
+<td>0.0292<br/><span class="pv">(0.216)</span></td>
+<td>0.0314*<br/><span class="pv">(0.093)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>−0.0144**<br/><span class="pv">(0.034)</span></td>
+<td>−0.0154**<br/><span class="pv">(0.029)</span></td>
+<td>−0.0152**<br/><span class="pv">(0.012)</span></td>
+<td>−0.0156**<br/><span class="pv">(0.013)</span></td>
+<td>−0.0148**<br/><span class="pv">(0.013)</span></td>
+<td>−0.0161***<br/><span class="pv">(0.005)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>0.0046<br/><span class="pv">(0.433)</span></td>
+<td>0.0007<br/><span class="pv">(0.913)</span></td>
+<td>−0.0024<br/><span class="pv">(0.755)</span></td>
+<td>−0.0022<br/><span class="pv">(0.705)</span></td>
+<td>0.0036<br/><span class="pv">(0.653)</span></td>
+<td>0.0065<br/><span class="pv">(0.318)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">273 country-years, 14 emerging economies, 2002–2021. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
 :::
-**Model 1**: GPR does not move log REER at average WGI. WGI itself is positive. The interaction is not a full-sample buffer.
+
+<ul class="takeaway">
+<li>There is a very significant drag of GPR on REER in annual, but we do not see WGI playing any roles in this case</li>
+<li>We argue that the interaction variable is highly correlated with the control variable</li>
+</ul>
+
+## Channel 1 - Model 2 {.channel-1-page #channel-1-model-2}
+
+::: {.title-eq}
+$$
+\begin{aligned}
+100\times\frac{Debt_{i,t}-Debt_{i,t-1}}{Debt_{i,t-1}}={}&\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t}+\beta_3\left(WGI_{i,t}\times GPR_{i,t}^{z}\right)\\
+&+\delta_i+\varepsilon_{i,t}
+\end{aligned}
+$$
 :::
+
+::: {.eq-note}
+
+$Y=100\times\dfrac{Debt_{i,t}-Debt_{i,t-1}}{Debt_{i,t-1}}$: annual percentage change in the debt-to-GDP ratio&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t}$: institutional quality, current year&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,t}^{z}$: country-standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t}\times GPR_{i,t}^{z}$: interaction<br/>
+No control variables in this specification&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,t}$: country-clustered error
+
+:::
+
+::: {.table-area}
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, current year</strong></td>
+<td>−2.2838<br/><span class="pv">(0.683)</span></td>
+<td>1.5275<br/><span class="pv">(0.605)</span></td>
+<td>10.5196**<br/><span class="pv">(0.018)</span></td>
+<td>−5.3002<br/><span class="pv">(0.461)</span></td>
+<td>−5.9823<br/><span class="pv">(0.419)</span></td>
+<td>1.2289<br/><span class="pv">(0.826)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>−2.5231<br/><span class="pv">(0.206)</span></td>
+<td>−6.1566***<br/><span class="pv">(0.000)</span></td>
+<td>0.0107<br/><span class="pv">(0.996)</span></td>
+<td>−0.7815<br/><span class="pv">(0.755)</span></td>
+<td>−3.7721**<br/><span class="pv">(0.011)</span></td>
+<td>−3.1792**<br/><span class="pv">(0.030)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>−5.1592**<br/><span class="pv">(0.025)</span></td>
+<td>−5.9701***<br/><span class="pv">(0.003)</span></td>
+<td>−10.0958**<br/><span class="pv">(0.011)</span></td>
+<td>−6.9492*<br/><span class="pv">(0.060)</span></td>
+<td>−6.1564**<br/><span class="pv">(0.046)</span></td>
+<td>−4.9981<br/><span class="pv">(0.178)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">300 country-years, 15 emerging economies, 2002–2021. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
+:::
+
+<ul class="takeaway">
+<li>We can see that there is a significance in the interaction variable and GPR, but the result we have is not economically intuitive</li>
+<li>We argue that debt to GDP ratio only capture the public debt, the effect should be reflected in the private sector, therefore we measure capital flow which capture the private sector flow</li>
+</ul>
+
+## Channel 1 - Model 3 {.channel-1-page #channel-1-model-3}
+
+::: {.title-eq}
+$$
+\begin{aligned}
+CF_{i,q}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\times GPR_{i,q}^{z}\right)\\
+&+\gamma^{\prime}X_{i,q-1}+\delta_i+\varepsilon_{i,q}
+\end{aligned}
+$$
+:::
+
+::: {.eq-note}
+
+$Y=CF_{i,q}$: quarterly capital flow, first stage&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}$: institutional quality, lagged one quarter&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,q}^{z}$: standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}\times GPR_{i,q}^{z}$: interaction<br/>
+$X_{i,q-1}$: lagged controls&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,q}$: country-clustered error
+
+:::
+
+::: {.table-area}
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, lagged one quarter</strong></td>
+<td>−4604.59**<br/><span class="pv">(0.035)</span></td>
+<td>−949.99<br/><span class="pv">(0.436)</span></td>
+<td>−4469.47**<br/><span class="pv">(0.044)</span></td>
+<td>−2839.09<br/><span class="pv">(0.114)</span></td>
+<td>−3831.84<br/><span class="pv">(0.158)</span></td>
+<td>−4202.39**<br/><span class="pv">(0.021)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>276.22<br/><span class="pv">(0.206)</span></td>
+<td>271.57<br/><span class="pv">(0.199)</span></td>
+<td>216.52<br/><span class="pv">(0.317)</span></td>
+<td>278.21<br/><span class="pv">(0.224)</span></td>
+<td>301.47<br/><span class="pv">(0.174)</span></td>
+<td>270.79<br/><span class="pv">(0.243)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>30.01<br/><span class="pv">(0.926)</span></td>
+<td>−245.80<br/><span class="pv">(0.345)</span></td>
+<td>3.71<br/><span class="pv">(0.991)</span></td>
+<td>−176.89<br/><span class="pv">(0.577)</span></td>
+<td>−185.53<br/><span class="pv">(0.439)</span></td>
+<td>−114.13<br/><span class="pv">(0.610)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">926 country-quarters, 16 emerging economies, 2000-Q2–2023-Q4. First stage: capital flow on GPR, WGI and the interaction, with lagged controls. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
+:::
+
+<ul class="takeaway">
+<li>A negative sign imply a higher inflow, we can see that better institutional quality will lead to more inflow</li>
+<li>But we do not see any cushion effect in here</li>
+</ul>
+
+## Channel 2 - Monthly {.channel-1-page #channel-2-model-1-monthly}
+
+::: {.title-eq}
+$$
+\begin{aligned}
+CFV_{i,t}={}&\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t-1}+\beta_3\left(WGI_{i,t-1}\times GPR_{i,t}^{z}\right)\\
+&+\gamma^{\prime}X_{i,t-1}+\delta_i+\varepsilon_{i,t}
+\end{aligned}
+$$
+:::
+
+::: {.eq-note}
+
+$CFV_{i,t}$: 3-month rolling SD of portfolio inflows, US$ bn, level&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t-1}$: institutional quality, lagged one month&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,t}^{z}$: standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t-1}\times GPR_{i,t}^{z}$: interaction<br/>
+$X_{i,t-1}$: lagged controls&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,t}$: country-clustered error
+
+:::
+
+::: {.table-area}
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, lagged one month</strong></td>
+<td>−0.6529<br/><span class="pv">(0.176)</span></td>
+<td>−0.2734<br/><span class="pv">(0.618)</span></td>
+<td>1.2381*<br/><span class="pv">(0.057)</span></td>
+<td>−0.1969<br/><span class="pv">(0.740)</span></td>
+<td>0.0097<br/><span class="pv">(0.978)</span></td>
+<td>0.2152<br/><span class="pv">(0.812)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>0.0686<br/><span class="pv">(0.485)</span></td>
+<td>0.0713<br/><span class="pv">(0.338)</span></td>
+<td>0.0045<br/><span class="pv">(0.964)</span></td>
+<td>0.0819<br/><span class="pv">(0.581)</span></td>
+<td>0.0522<br/><span class="pv">(0.546)</span></td>
+<td>0.0521<br/><span class="pv">(0.529)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>−0.2686<br/><span class="pv">(0.276)</span></td>
+<td>0.0653<br/><span class="pv">(0.325)</span></td>
+<td>0.1162<br/><span class="pv">(0.400)</span></td>
+<td>−0.0750<br/><span class="pv">(0.648)</span></td>
+<td>−0.1265<br/><span class="pv">(0.409)</span></td>
+<td>0.0186<br/><span class="pv">(0.831)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">2,567 country-months, 14 emerging economies, February 2002–January 2022. Country fixed effects; country-clustered standard errors (14 clusters, 13 df). Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
+:::
+
+<ul class="takeaway">
+<li>We do not see any significant effect in monthly data</li>
+<li>We will proceed to analyse quarterly and annual data</li>
+</ul>
+
+## Channel 2 - Quarterly {.channel-1-page #channel-2-model-1-quarterly}
+
+::: {.title-eq}
+$$
+\begin{aligned}
+CFV_{i,q}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\times GPR_{i,q}^{z}\right)\\
+&+\gamma^{\prime}X_{i,q-1}+\delta_i+\varepsilon_{i,q}
+\end{aligned}
+$$
+:::
+
+::: {.eq-note}
+
+$CFV_{i,q}$: mean of the three monthly 3-month rolling SDs inside quarter $q$, US$ bn&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}$: institutional quality, lagged one quarter&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,q}^{z}$: standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}\times GPR_{i,q}^{z}$: interaction<br/>
+$X_{i,q-1}$: lagged controls&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,q}$: country-clustered error
+
+:::
+
+::: {.table-area}
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, lagged one quarter</strong></td>
+<td>−0.5714<br/><span class="pv">(0.275)</span></td>
+<td>−0.2127<br/><span class="pv">(0.707)</span></td>
+<td>1.2736**<br/><span class="pv">(0.039)</span></td>
+<td>−0.1361<br/><span class="pv">(0.817)</span></td>
+<td>0.2132<br/><span class="pv">(0.641)</span></td>
+<td>0.3335<br/><span class="pv">(0.723)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>0.1613<br/><span class="pv">(0.309)</span></td>
+<td>0.1888<br/><span class="pv">(0.338)</span></td>
+<td>0.0236<br/><span class="pv">(0.888)</span></td>
+<td>0.2810<br/><span class="pv">(0.398)</span></td>
+<td>0.1585<br/><span class="pv">(0.377)</span></td>
+<td>0.1698<br/><span class="pv">(0.393)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>−0.7799<br/><span class="pv">(0.121)</span></td>
+<td>0.0918<br/><span class="pv">(0.544)</span></td>
+<td>0.3731<br/><span class="pv">(0.277)</span></td>
+<td>−0.3489<br/><span class="pv">(0.454)</span></td>
+<td>−0.4016<br/><span class="pv">(0.411)</span></td>
+<td>0.0740<br/><span class="pv">(0.755)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">859 country-quarters, 14 emerging economies, 2002-Q2–2022-Q1. Country fixed effects; country-clustered standard errors (14 clusters, 13 df). Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
+:::
+
+<ul class="takeaway">
+<li>We do not see any significance in quarterly data on capital flow volatility in emerging markets</li>
+<li>We will proceed to annual data</li>
+</ul>
+
+## Channel 2 - Annual {.channel-1-page #channel-2-model-1-annual}
+
+::: {.title-eq}
+$$
+\begin{aligned}
+CFV_{i,t}={}&\beta_1 GPR_{i,t}^{z}+\beta_2 WGI_{i,t}+\beta_3\left(WGI_{i,t}\times GPR_{i,t}^{z}\right)\\
+&+\gamma^{\prime}X_{i,t-1}+\delta_i+\varepsilon_{i,t}
+\end{aligned}
+$$
+:::
+
+::: {.eq-note}
+
+$CFV_{i,t}$: mean of the twelve monthly 3-month rolling SDs inside year $t$, US$ bn&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,t}$: current-year score (constant within the year)&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,t}^{z}$: standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$X_{i,t-1}$: lagged controls<br/>
+WGI is not lagged a full year: as it is fixed within the calendar year, the current-year score reproduces the monthly convention (11 of 12 months already use it)
+
+:::
+
+::: {.table-area}
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Voice &amp;<br/>account.</th>
+<th>Political<br/>stability</th>
+<th>Gov.<br/>effectiveness</th>
+<th>Regulatory<br/>quality</th>
+<th>Rule of<br/>law</th>
+<th>Control of<br/>corruption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGI, current year</strong></td>
+<td>−0.9619<br/><span class="pv">(0.161)</span></td>
+<td>−0.4699<br/><span class="pv">(0.379)</span></td>
+<td>1.3133**<br/><span class="pv">(0.017)</span></td>
+<td>−0.3366<br/><span class="pv">(0.586)</span></td>
+<td>−0.4261<br/><span class="pv">(0.435)</span></td>
+<td>0.1094<br/><span class="pv">(0.891)</span></td>
+</tr>
+<tr>
+<td><strong>GPR, standardized</strong></td>
+<td>−0.2299<br/><span class="pv">(0.153)</span></td>
+<td>−0.0765<br/><span class="pv">(0.612)</span></td>
+<td>−0.3343**<br/><span class="pv">(0.021)</span></td>
+<td>−0.2074<br/><span class="pv">(0.437)</span></td>
+<td>−0.2382<br/><span class="pv">(0.176)</span></td>
+<td>−0.1328<br/><span class="pv">(0.420)</span></td>
+</tr>
+<tr>
+<td><strong>WGI × GPR</strong></td>
+<td>−0.6392<br/><span class="pv">(0.110)</span></td>
+<td>0.2339<br/><span class="pv">(0.323)</span></td>
+<td>0.5731<br/><span class="pv">(0.154)</span></td>
+<td>0.1209<br/><span class="pv">(0.792)</span></td>
+<td>−0.2483<br/><span class="pv">(0.563)</span></td>
+<td>0.3127<br/><span class="pv">(0.412)</span></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">204 country-years, 14 emerging economies, 2002–2021. Country fixed effects; country-clustered standard errors (14 clusters, 13 df). Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+
+:::
+
+<ul class="takeaway">
+<li>We do see a higher capital inflow volatility for better government effectiveness and a lower capital inflow volatility for higher GPR</li>
+<li>We do not see any cushion effect in capital flow volatility in years with higher uncertainty</li>
+</ul>
+
+## Result Overview {.result-overview #result-overview-recap}
+
+<table class="overview-matrix">
+<thead>
+<tr>
+<th>Specification</th>
+<th>Outcome</th>
+<th>Institutional quality</th>
+<th>Geopolitical risk</th>
+<th class="cushion-col">Cushion (IQ &times; GPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="stage">Ch 1 &middot; Model 1<span class="sub">REER &mdash; M / Q / A</span></td>
+<td class="outcome">Change in log REER</td>
+<td><span class="chip up">+</span> GE, RQ <span class="sub">stronger currency</span></td>
+<td><span class="chip down">&#8722;</span> annual only <span class="sub">all six aspects</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 2<span class="sub">debt channel</span></td>
+<td class="outcome">Log REER via debt / GDP</td>
+<td><span class="chip up">+</span> GE <span class="sub">10.5**</span></td>
+<td><span class="chip down">&#8722;</span> 4 of 6 <span class="sub">to &#8722;6.2***</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 1 &middot; Model 3<span class="sub">capital flow channel</span></td>
+<td class="outcome">Log REER via capital flow</td>
+<td><span class="chip down">&#8722;</span> VA, GE, CC <span class="sub">&#8722; = net inflow</span></td>
+<td><span class="chip no">none</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+<tr>
+<td class="stage">Ch 2<span class="sub">volatility</span></td>
+<td class="outcome">SD of capital inflow</td>
+<td><span class="chip up">+</span> GE <span class="sub">Q and A, 10% monthly</span></td>
+<td><span class="chip down">&#8722;</span> annual <span class="sub">&#8722;0.33**</span></td>
+<td class="cushion-col"><span class="chip no">no cushion</span></td>
+</tr>
+</tbody>
+</table>
+
+<p class="ov-legend"><span class="chip up">+</span> raises the outcome&nbsp;&nbsp;<span class="chip down">&#8722;</span> lowers it&nbsp;&nbsp;<span class="chip no">no cushion</span> interaction insignificant&nbsp;&nbsp;<span class="sub">** p &lt; 0.05, *** p &lt; 0.01</span></p>
+
+<p class="overview-takeaway"><strong>Takeaway:</strong> institutional quality and geopolitical risk each matter on their own, but the interaction does not deliver a robust cushion effect.</p>
+
+## Conclusion {#conclusion}
 
 ::: {.stacked-point}
 ::: {.point-label}
 Mechanisms
 :::
-**Two channels**: pooled volatility GPR is negative but clustered insignificant; emerging signs mix. On exports, WGI is negative and GPR is not.
+
+**Two channels**: better institutional quality is associated with a stronger REER and larger net capital inflows, while higher geopolitical risk drags the REER and lowers capital flow volatility.
+
 :::
 
 ::: {.stacked-point}
 ::: {.point-label}
-Robustness
+Cushion Effect
 :::
-**Limits**: Model 3 has five countries. Use clustered standard errors. The OECD portfolio series does not match the paper’s Table 1 vintage.
+
+We do see that government effectiveness and geopolitical risk are each significant on their own, but we do not see a cushion effect in terms of the exchange rate or the volatility of capital flows.
+
+:::
+
+::: {.stacked-point}
+::: {.point-label}
+Possible Explanation
+:::
+
+1. GPR may not be a good measure of country specific risk
+2. The data for emerging market is not complete
+
 :::
 
 ## Questions {.closing}

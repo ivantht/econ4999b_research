@@ -408,16 +408,34 @@
 
 .reveal .stacked-point {
   position: relative;
-  margin: 40px 30px;
-  padding: 34px 28px 20px;
+  margin: 10px 30px;
+  padding: 24px 26px 14px;
   border-radius: 7px;
-  color: white;
-  background: var(--navy);
-  font-size: 0.85em;
+  color: var(--navy);
+  background: #eaf1f8;
+  font-size: 0.88em;
+  line-height: 1.18;
 }
 
 .reveal .stacked-point p {
   margin: 0;
+}
+
+.reveal .stacked-point ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+#conclusion {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#conclusion > h2 {
+  font-size: 40px;
+  line-height: 1.1;
+  margin-bottom: 8px;
 }
 
 .reveal .point-label {
