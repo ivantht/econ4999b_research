@@ -92,6 +92,13 @@ body {
   text-indent: 0;
 }
 
+#quarto-document-content section .apa-reference p {
+  margin-bottom: 0.7em;
+  padding-left: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
 #quarto-document-content mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: auto;
@@ -111,13 +118,19 @@ body {
 
 #quarto-document-content table th,
 #quarto-document-content table td {
-  padding: 0.25em 0.5em;
+  padding: 0.45em 0.5em;
   vertical-align: top;
+}
+
+#tbl-reer .control-heading {
+  display: inline-block;
+  width: 0;
+  white-space: nowrap;
 }
 
 #tbl-wgi-aspects th,
 #tbl-wgi-aspects td {
-  padding: 0.6em 0.5em !important;
+  padding: 0.75em 0.5em !important;
 }
 
 #tbl-wgi-aspects tbody tr:not(:last-child) td {
@@ -136,28 +149,22 @@ body {
   text-align: center;
 }
 
-.channel-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  margin: 0 0 1em;
+.channels-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.channel-box {
-  box-sizing: border-box;
-  display: flex;
-  min-height: 4em;
-  max-width: 12em;
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35em;
-  border: 1px solid #000;
-}
-
-.channel-arrow {
-  flex: 0 0 auto;
+#fig-reer-wgi .quarto-subfloat-caption,
+#fig-reer-wgi-continued .quarto-subfloat-caption,
+#fig-inflow-wgi .quarto-subfloat-caption,
+#fig-inflow-wgi-continued .quarto-subfloat-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 600px) {
