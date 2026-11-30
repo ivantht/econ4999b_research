@@ -314,16 +314,16 @@ $X_{i,t-1}$: lagged controls (policy rate, inflation, oil price, VIX, EPU, finan
 ::: {.title-eq}
 $$
 \begin{aligned}
-\Delta \log REER_{i,q-1}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\times GPR_{i,q}^{z}\right)\\
-&+\gamma^{\prime}X_{i,q-1}+\delta_i+\varepsilon_{i,q-1}
+\Delta \log REER_{i,q+1}={}&\beta_1 GPR_{i,q}^{z}+\beta_2 WGI_{i,q-1}+\beta_3\left(WGI_{i,q-1}\times GPR_{i,q}^{z}\right)\\
+&+\gamma^{\prime}X_{i,q-1}+\delta_i+\varepsilon_{i,q+1}
 \end{aligned}
 $$
 :::
 
 ::: {.eq-note}
 
-$Y=\Delta \log REER_{i,q-1}$: previous quarter's change in log REER&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}$: institutional quality, lagged one quarter&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,q}^{z}$: country-standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}\times GPR_{i,q}^{z}$: interaction<br/>
-$X_{i,q-1}$: lagged controls (policy rate, inflation, oil price, VIX, EPU, financial development, debt/GDP)&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,q-1}$: country-clustered error
+$Y=\Delta \log REER_{i,q+1}$: next quarter's change in log REER (outcome led one quarter)&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}$: institutional quality, lagged one quarter&nbsp;&nbsp;|&nbsp;&nbsp;$GPR_{i,q}^{z}$: country-standardized geopolitical risk&nbsp;&nbsp;|&nbsp;&nbsp;$WGI_{i,q-1}\times GPR_{i,q}^{z}$: interaction<br/>
+$X_{i,q-1}$: lagged controls (policy rate, inflation, oil price, VIX, EPU, financial development, debt/GDP)&nbsp;&nbsp;|&nbsp;&nbsp;$\delta_i$: country fixed effect&nbsp;&nbsp;|&nbsp;&nbsp;$\varepsilon_{i,q+1}$: country-clustered error
 
 :::
 
@@ -344,40 +344,40 @@ $X_{i,q-1}$: lagged controls (policy rate, inflation, oil price, VIX, EPU, finan
 <tbody>
 <tr>
 <td><strong>WGI, lagged one quarter</strong></td>
-<td>0.0057<br/><span class="pv">(0.366)</span></td>
-<td>0.0002<br/><span class="pv">(0.943)</span></td>
-<td>0.0111**<br/><span class="pv">(0.022)</span></td>
-<td>0.0149**<br/><span class="pv">(0.044)</span></td>
-<td>0.0027<br/><span class="pv">(0.743)</span></td>
-<td>0.0062<br/><span class="pv">(0.364)</span></td>
+<td>0.0043<br/><span class="pv">(0.512)</span></td>
+<td>0.0005<br/><span class="pv">(0.928)</span></td>
+<td>−0.0001<br/><span class="pv">(0.984)</span></td>
+<td>0.0067<br/><span class="pv">(0.278)</span></td>
+<td>0.0038<br/><span class="pv">(0.655)</span></td>
+<td>0.0013<br/><span class="pv">(0.796)</span></td>
 </tr>
 <tr>
 <td><strong>GPR, standardized</strong></td>
-<td>−0.0013<br/><span class="pv">(0.341)</span></td>
-<td>−0.0010<br/><span class="pv">(0.399)</span></td>
-<td>−0.0011<br/><span class="pv">(0.551)</span></td>
-<td>−0.0024<br/><span class="pv">(0.213)</span></td>
-<td>−0.0014<br/><span class="pv">(0.267)</span></td>
-<td>−0.0016<br/><span class="pv">(0.196)</span></td>
+<td>−0.0022<br/><span class="pv">(0.345)</span></td>
+<td>−0.0021<br/><span class="pv">(0.277)</span></td>
+<td>−0.0020<br/><span class="pv">(0.531)</span></td>
+<td>−0.0022<br/><span class="pv">(0.446)</span></td>
+<td>−0.0023<br/><span class="pv">(0.298)</span></td>
+<td>−0.0023<br/><span class="pv">(0.299)</span></td>
 </tr>
 <tr>
 <td><strong>WGI × GPR</strong></td>
-<td>0.0014<br/><span class="pv">(0.510)</span></td>
-<td>0.0013<br/><span class="pv">(0.403)</span></td>
-<td>−0.0010<br/><span class="pv">(0.739)</span></td>
-<td>0.0028<br/><span class="pv">(0.229)</span></td>
-<td>0.0016<br/><span class="pv">(0.453)</span></td>
-<td>0.0025<br/><span class="pv">(0.139)</span></td>
+<td>−0.0004<br/><span class="pv">(0.874)</span></td>
+<td>0.0008<br/><span class="pv">(0.802)</span></td>
+<td>−0.0010<br/><span class="pv">(0.812)</span></td>
+<td>−0.0002<br/><span class="pv">(0.942)</span></td>
+<td>−0.0016<br/><span class="pv">(0.644)</span></td>
+<td>−0.0008<br/><span class="pv">(0.777)</span></td>
 </tr>
 </tbody>
 </table>
-<p class="table-note">1,104 country-quarters, 14 emerging economies, 2002-Q2–2022-Q1. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+<p class="table-note">1,104 country-quarters, 14 emerging economies. GPR spans 2002-Q2–2021-Q4 and the outcome is led through 2022-Q1. Country fixed effects; country-clustered standard errors. Each column is a separate regression on one WGI aspect. p-values in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
 
 :::
 
 <ul class="takeaway">
-<li>From the result above, we can only conclude that better government effectiveness and regulatory quality will have a positive effect on exchange rate</li>
-<li>It does not explain the cushion effect of WGI</li>
+<li>No term is significant in any column: neither WGI, nor GPR, nor the interaction</li>
+<li>The cushion effect does not show up at quarterly frequency once the outcome is led one quarter</li>
 <li>We will proceed to annual data</li>
 </ul>
 
