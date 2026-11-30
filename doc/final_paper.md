@@ -4,7 +4,9 @@ author: "Chun Wai Tsui, Hiu Tong Tsoi, Wing Sum Chan"
 date: "November 2026"
 date-format: "MMMM YYYY"
 abstract: |
-  Does stronger institutional quality protect emerging market exchange rates under geopolitical shocks? This paper examines whether institutional quality cushions the association between geopolitical risk and the real effective exchange rate. Using annual-frequency data, we find that geopolitical risk has a significant effect on exchange rate movements in emerging markets. Expanding on this result, we test two potential mechanisms: (i) the debt-to-GDP ratio and capital flows, and (ii) capital flow volatility. We verify whether these variables serve as channels that capture the effect of institutional quality on exchange rates. Our analysis reveals that higher government effectiveness and lower geopolitical risk are each independently associated with higher capital flow volatility. However, we do not identify any significant interaction effects between institutional quality and geopolitical risk. We therefore cannot conclude that there is a cushioning mechanism of institutions operating through debt and capital flows. Taken together, this study enhances our understanding of the relationship between geopolitical risk, institutional quality, and exchange rates.
+  Does stronger institutional quality protect emerging market exchange rates under geopolitical shocks? This paper examines whether institutional quality cushions the association between geopolitical risk and the real effective exchange rate. Using annual-frequency data, we find that geopolitical risk has a significant effect on exchange rate movements in emerging markets. Expanding on this result, we test two potential mechanisms: (i) the debt-to-GDP ratio and capital flows, and (ii) capital flow volatility. We verify whether these variables serve as channels that capture the effect of institutional quality on exchange rates. Our analysis reveals that higher government effectiveness and lower geopolitical risk are each independently associated with higher capital flow volatility. However, we do not identify any significant interaction effects between institutional quality and geopolitical risk in the annual REER or capital-inflow volatility models. We therefore cannot conclude that there is a cushioning mechanism of institutions operating through debt and capital flows. Taken together, this study enhances our understanding of the relationship between geopolitical risk, institutional quality, and exchange rates.
+
+  Economic intuition suggests that institutions may alter how economies respond to geopolitical risk. We test this interaction across several models and outcomes, but most interaction estimates are not significant. Although some debt and other specifications produce significant interactions, these results do not establish an institutional cushioning mechanism.
 header-includes:
   - \usepackage{needspace}
   - \renewcommand{\arraystretch}{1.4}
@@ -17,6 +19,11 @@ format:
   pdf:
     header-includes:
       - \usepackage{tikz}
+    colorlinks: true
+    linkcolor: black
+    urlcolor: black
+    citecolor: black
+    filecolor: black
     documentclass: article
     fontsize: 10pt
     papersize: letter
@@ -41,6 +48,8 @@ The two channels we propose to test are the "public-debt channel" and the "capit
 To bring the analysis to private-sector flows, we examine the "capital flow volatility channel." For all results using monthly, quarterly, and annual-frequency data, the interaction between WGI and GPR remains insignificant. We reveal that higher government effectiveness and lower geopolitical risk are each independently associated with higher capital flow volatility. However, we do not identify any significant interactions between institutional quality and geopolitical risk. We therefore cannot conclude that there is a cushioning mechanism of institutions through the "capital flow volatility" channel.
 
 The remaining parts of the paper are organized as follows. In Section 2, we conduct a literature review on how we select the baseline model. In Section 3, we provide an overview of the data we have gathered. In Section 4, we present the results on the correlation between WGI, GPR, and REER, as well as the findings from the two channels. Section 5 summarizes our paper.
+
+Across these models, our central question is whether institutional quality changes the association between geopolitical risk and economic outcomes. Economic intuition suggests that stronger institutions may influence responses to geopolitical shocks. Most estimated interactions are not statistically significant, although the debt model and isolated REER and inflow specifications show significant interactions. These exceptions do not establish an institutional cushioning mechanism.
 
 # Literature Review
 
@@ -119,11 +128,11 @@ Table 2 defines the principal variables and outcomes used in the analysis. It di
 |:------------------|:-------------------------------------------------------------------|
 | Real effective exchange rate | Trade-weighted real exchange rate index; an increase indicates appreciation. The quarterly panel reports the mean index and the sum of monthly log changes. |
 | Public debt/GDP | Country-specific general government gross debt as a percentage of GDP. |
-| Capital flow | Quarterly cross-border flow in million US dollars; the annual model uses the mean of four quarterly flows. A separate capital-inflow measure records foreign investors' net purchases of domestic securities. The quarterly panel sums three monthly flows, in billion US dollars; negative values indicate net sales. |
-| Capital-flow volatility | Three-month rolling standard deviation of monthly capital inflows, in billion US dollars. Quarterly and annual volatility measures average the monthly values. |
+| Capital inflow | One model uses a quarterly signed cross-border flow in million US dollars; its source is labeled outflow and the sign convention requires verification. A separate inflow measure records foreign investors' net purchases of domestic securities. The quarterly panel sums three monthly flows, in billion US dollars; negative values indicate net sales. |
+| Capital-inflow volatility | Three-month rolling standard deviation of monthly capital inflows, in billion US dollars. Quarterly and annual volatility measures average the monthly values. |
 | $GPR_{i,t}^{z}$   | Country-standardized geopolitical risk.                            |
 | $WGI_{i,t-1}$     | Lagged governance indicator.                                       |
-| $y_{i,t}^{j}$     | Outcome: change in log REER, change in debt/GDP, capital flow, or capital-flow volatility, depending on the specification. |
+| $y_{i,t}^{j}$     | Outcome: change in log REER, percentage change in debt/GDP, signed flow or capital inflow, or capital-inflow volatility, depending on the specification. |
 
 Table 3 describes the domestic and global controls included to account for other conditions associated with the outcomes. Country-specific policy rates, inflation and financial development represent monetary, price and financial-system conditions. Global uncertainty measures and oil prices capture broader financial, policy and energy-market conditions shared across countries. Public debt/GDP is also a country-specific baseline control, but is defined in Table 2 because it is an outcome in the debt model. These controls are included with geopolitical risk, governance and their interaction in the relevant specifications. Their transformations and timing differ by model; including controls does not by itself establish causality.
 
@@ -158,9 +167,12 @@ $$
 \end{aligned}
 $$ {#eq-subsample}
 
-Here, $GPR_{i,t}^{z}$ is standardized within country using monthly observations from 2000--2023, WGI is a governance score, $X$ denotes the controls, and $\delta_i$ denotes country fixed effects. Monthly REER uses $\tau=t$ and $s=t-1$; the next-quarter specification uses $\tau=t+1$ and $s=t-1$; the annual specification uses $\tau=s=t$, with the annual outcome and most controls expressed as changes from the previous year. The interaction coefficient describes how the GPR association changes with a one-point increase in WGI; the GPR coefficient is the association at a WGI score of zero. Standard errors are clustered by country.
+Here, $GPR_{i,t}^{z}$ is standardized within country using monthly observations from 2000--2023, WGI is a governance score, $X$ denotes the controls, and $\delta_i$ denotes country fixed effects. Details on control variables are included in Table 3. Monthly REER uses $\tau=t$ and $s=t-1$; the next-quarter specification uses $\tau=t+1$ and $s=t-1$; the annual specification uses $\tau=s=t$, with the annual outcome and most controls expressed as changes from the previous year. The interaction coefficient describes how the GPR association changes with a one-point increase in WGI; the GPR coefficient is the association at a WGI score of zero. Standard errors are clustered by country.
 
-The analysis also considers capital-flow levels and capital-flow volatility as potential channels. The first channel begins with a separate debt/GDP test of public-sector financial exposure before examining capital flows. Figure 1 summarizes the proposed relationships; the reported regressions do not by themselves establish that either channel transmits an effect to the exchange rate.
+```{=latex}
+\Needspace{1.6in}
+```
+The analysis also considers capital inflows and capital-inflow volatility as potential channels. Our baseline results do not identify any significant cushioning effect of WGIs. Therefore, we establish potential channels to verify whether GPR has an indirect effect on REER movements through other confounding variables in the model. The first channel begins with a test of the percentage change in debt/GDP before examining capital inflows. Figure 1 summarizes the proposed flow of our channel logic. The reported regressions do not by themselves establish that either channel transmits an effect to the exchange rate.
 
 ```{=latex}
 \begin{figure}[htbp]
@@ -169,8 +181,8 @@ The analysis also considers capital-flow levels and capital-flow volatility as p
     channel/.style={draw, align=center, text width=4cm, minimum height=1.4cm}
   ]
     \node[channel] (risk) at (0,0) {Geopolitical risk\\and institutional quality};
-    \node[channel] (flows) at (5,1.2) {Debt-to-GDP ratio\\and capital flows};
-    \node[channel] (volatility) at (5,-1.2) {Capital-flow volatility};
+    \node[channel] (flows) at (5,1.2) {Debt/GDP percentage change\\and capital inflows};
+    \node[channel] (volatility) at (5,-1.2) {Capital-inflow volatility};
     \node[channel] (reer) at (10,0) {Real effective\\exchange rate};
     \draw[->] (risk.east) -- (flows.west);
     \draw[->] (risk.east) -- (volatility.west);
@@ -184,7 +196,7 @@ The analysis also considers capital-flow levels and capital-flow volatility as p
 
 ```{=html}
 <figure class="channels-figure">
-  <svg viewBox="0 0 780 190" role="img" aria-label="Geopolitical risk and institutional quality connect to debt-to-GDP ratio and capital flows, and to capital-flow volatility; both connect to the real effective exchange rate.">
+  <svg viewBox="0 0 780 190" role="img" aria-label="Geopolitical risk and institutional quality connect to debt-to-GDP percentage change and capital inflows, and to capital-inflow volatility; both connect to the real effective exchange rate.">
     <defs>
       <marker id="channel-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M 0 0 L 10 5 L 0 10 z" />
@@ -204,8 +216,8 @@ The analysis also considers capital-flow levels and capital-flow volatility as p
     </g>
     <g fill="black" text-anchor="middle" font-size="16">
       <text x="100" y="90">Geopolitical risk<tspan x="100" dy="20">and institutional quality</tspan></text>
-      <text x="390" y="35">Debt-to-GDP ratio<tspan x="390" dy="20">and capital flows</tspan></text>
-      <text x="390" y="155">Capital-flow volatility</text>
+      <text x="390" y="35" font-size="14">Debt/GDP percentage change<tspan x="390" dy="20">and capital inflows</tspan></text>
+      <text x="390" y="155">Capital-inflow volatility</text>
       <text x="680" y="90">Real effective<tspan x="680" dy="20">exchange rate</tspan></text>
     </g>
   </svg>
@@ -213,11 +225,15 @@ The analysis also considers capital-flow levels and capital-flow volatility as p
 </figure>
 ```
 
-## Correlations and Institutional Quality
+## Visualizing Correlations between GPR-REER and WGI
 
-The relationship between governance and the GPR--REER correlation differs across quarterly and annual comparisons. The [correlation results](../1.%20Source%20of%20Truth/Correlation_GPR_REER.md) first calculate each country's Pearson correlation between GPR and REER changes, then correlate those country-level correlations with average WGI across 15 emerging economies. This descriptive comparison includes Ukraine, unlike the 14-country regressions. Annual REER changes here are sums of monthly log changes, not the change in annual mean log REER used in the annual regression.
+To preliminarily visualise the patterns between WGI, GPR and REER, we construct scatterplots to examine the correlation between WGI and GPR--REER, while setting WGI to be the average time series WGI value for respective countries.
 
-Lagged quarterly and contemporaneous annual comparisons show more positive relationships with average WGI than the same-quarter comparison. Table 4 summarizes how country-level GPR--REER correlations relate to average governance across the six WGI dimensions. It reports separate descriptive comparisons for contemporaneous quarterly data, quarterly data with lagged GPR, and annual data. The purpose is to show whether countries with stronger institutions tend to have different historical risk--exchange-rate correlations. These numbers complement the regression analysis but are not coefficients from its interaction term or controls in the model. Differences in timing, aggregation and samples limit direct comparison with the regressions.
+We find that the relationship between governance and the GPR--REER correlation differs across quarterly and annual comparisons. The [correlation results](../1.%20Source%20of%20Truth/Correlation_GPR_REER.md) first calculate each country's Pearson correlation between GPR and REER changes, then correlate those country-level correlations with average WGI across 15 emerging economies. Annual REER changes here are sums of monthly log changes in REER. Analogously, the same rule applies to quarter REER changes.
+
+Lagged quarterly and contemporaneous annual comparisons show more positive relationships with average WGI than the same-quarter comparison. Table 4 summarizes how country-level GPR--REER correlations relate to average governance across the six WGI dimensions. It reports separate descriptive comparisons for contemporaneous quarterly data, quarterly data with lagged GPR, and annual data. The purpose is to show whether countries with stronger institutions tend to have different historical risk--exchange-rate correlations.
+
+An explanation to this observed result is that the effect of GPR on REER movements is not instantaneous. Unlike high-frequency equity returns, REER reflects both nominal FX adjustments and relative price levels, which can be sticky in the short run, meaning geopolitical disruptions to trade, inflation, and capital allocation take time to materialize.
 
 ```{=latex}
 \Needspace{3in}
@@ -235,8 +251,6 @@ Lagged quarterly and contemporaneous annual comparisons show more positive relat
 
 Notes: Quarterly lag 0 pairs GPR$_t$ with REER$_t$; quarterly lag 1 pairs GPR$_{t-1}$ with REER$_t$. The annual measure pairs GPR and REER changes in the same year.
 
-A delayed exchange-rate response is a possible motivation for examining lagged quarterly data, but the correlations do not establish that delay. The annual comparison is contemporaneous, not lagged as described in the introduction. These are correlations with average WGI, not direct GPR--REER correlations. A separate pooled next-quarter fixed-effects regression with country-average WGI and no additional controls finds six positive but insignificant interactions at 10%. Average WGI includes later years. Neither analysis establishes a causal institutional effect.
-
 ```{=latex}
 \clearpage
 \captionsetup[subfigure]{labelformat=empty,textformat=empty,skip=0pt}
@@ -249,7 +263,7 @@ A delayed exchange-rate response is a possible motivation for examining lagged q
 
 ![Government effectiveness](paper_figures/reer_ge.png){#fig-reer-ge width=72%}
 
-Annual GPR--REER correlation and average WGI across 15 emerging economies (1 of 2). Name positions are approximate where labels are shifted to avoid overlap.
+Annual GPR--REER correlation and average WGI across 15 emerging economies (1 of 2).
 :::
 
 ```{=latex}
@@ -264,7 +278,7 @@ Annual GPR--REER correlation and average WGI across 15 emerging economies (1 of 
 
 ![Control of corruption](paper_figures/reer_cc.png){#fig-reer-cc width=72%}
 
-Annual GPR--REER correlation and average WGI across 15 emerging economies (2 of 2). Name positions are approximate where labels are shifted to avoid overlap.
+Annual GPR--REER correlation and average WGI across 15 emerging economies (2 of 2).
 :::
 
 ```{=latex}
@@ -272,15 +286,15 @@ Annual GPR--REER correlation and average WGI across 15 emerging economies (2 of 
 \captionsetup[subfigure]{labelformat=parens,textformat=simple}
 ```
 
-## Exchange-rate Baseline
+## Baseline Effect of GPR and WGI on REER Movements
 
 ### Monthly and next-quarter estimates
 
-To test whether institutional quality changes the GPR--REER association, the baseline model adds each WGI and its interaction with GPR. Following the descriptive comparison, the [REER results](../1.%20Source%20of%20Truth/final/result_reer.md) report one country-fixed-effects regression for each WGI dimension, using the model in the Methodology subsection. Controls cover changes in the policy rate, inflation, log oil price, log global economic policy uncertainty, financial development and public debt/GDP, as well as log VIX. The monthly table reports these control estimates; the source contains the full quarterly estimates. The quarterly outcome is the **next** quarter's change in log REER, unlike the previous-quarter outcome shown in the branch 14 presentation.
+To test whether institutional quality changes the GPR--REER association, the baseline model adds each WGI and its interaction with GPR. Following the descriptive comparison, the [REER results](../1.%20Source%20of%20Truth/final/result_reer.md) report one country-fixed-effects regression for each WGI dimension, using the model in the subsection 4.1. Controls cover changes in the policy rate, inflation, log oil price, log global economic policy uncertainty, financial development and public debt/GDP, as well as log VIX. The monthly table reports these control estimates; the source contains the full quarterly estimates. The quarterly outcome is the next quarter's change in log REER.
 
-In the regression tables, the columns are voice and accountability (VA), political stability (PS), government effectiveness (GE), regulatory quality (RQ), rule of law (RL), and control of corruption (CC). Each column is a separate regression. Monthly coefficients and standard errors are rounded to approximately two significant digits; the other tables generally use three.
+In the regression tables, the columns are voice and accountability (VA), political stability (PS), government effectiveness (GE), regulatory quality (RQ), rule of law (RL), and control of corruption (CC). Each column is a separate regression. Monthly coefficients and standard errors are included as results.
 
-Monthly estimates generally provide limited evidence that institutional quality changes the GPR--REER association. Table 5 presents the monthly baseline regressions for changes in log REER. Each column uses a different governance indicator, with geopolitical risk, the indicator and their interaction included together. It also reports the control coefficients, clustered standard errors, observations and country count. The table provides the first comparison of whether the contemporaneous association between risk and the exchange rate varies with institutional quality. The GPR coefficient is conditional on a governance score of zero, while the interaction describes how that association changes with the score. Most interactions are not significant at 10%; the voice-and-accountability interaction is an exception.
+Monthly estimates generally provide limited evidence that institutional quality changes the GPR--REER association. Table 5 presents the monthly baseline regressions for changes in log REER. Each column uses a different governance indicator, with geopolitical risk, the indicator and their interaction included together. It also reports the control coefficients, clustered standard errors, observations and country count. The table provides the first comparison of whether the contemporaneous association between risk and the exchange rate varies with institutional quality. The GPR coefficient is conditional on a governance score of zero, while the interaction describes how that association changes with the score. Most interactions are not significant at 10%; while the voice-and-accountability interaction is an exception.
 
 ```{=latex}
 \Needspace{6.5in}
@@ -297,7 +311,7 @@ Monthly estimates generally provide limited evidence that institutional quality 
 |  | $(0.0025)$ | $(0.0016)$ | $(0.0014)$ | $(0.0021)$ | $(0.0031)$ | $(0.0021)$ |
 | WGI×GPR | $-0.00064^{*}$ | $-0.00036$ | $-0.00023$ | $-0.000046$ | $-0.00032$ | $-0.00036$ |
 |  | $(0.00031)$ | $(0.00039)$ | $(0.00052)$ | $(0.00060)$ | $(0.00037)$ | $(0.00044)$ |
-| `\makebox[0pt][l]{\textbf{Results on Controls of the Model}}`{=latex}`<strong class="control-heading">Results on Controls of the Model</strong>`{=html} | | | | | | |
+| `\makebox[0pt][l]{\rule{0pt}{4.5ex}\textbf{Results on Controls of the Model}}`{=latex}`<strong class="control-heading">Results on Controls of the Model</strong>`{=html} | | | | | | |
 | Policy rate | $0.0014^{***}$ | $0.0014^{***}$ | $0.0014^{***}$ | $0.0014^{***}$ | $0.0014^{***}$ | $0.0014^{***}$ |
 |  | $(0.00042)$ | $(0.00042)$ | $(0.00042)$ | $(0.00041)$ | $(0.00041)$ | $(0.00042)$ |
 | Inflation | $0.0018$ | $0.0018$ | $0.0018$ | $0.0018$ | $0.0018$ | $0.0018$ |
@@ -319,9 +333,9 @@ Monthly estimates generally provide limited evidence that institutional quality 
 \endgroup
 ```
 
-Notes: 3,315 country-months, 14 emerging economies, February 2002--January 2022. WGI and all controls are lagged one month. Controls are changes in the named variables, except log VIX, which is in levels; financial dev. denotes financial development. Country-clustered standard errors are in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. Estimates match the available [result CSV](../output/model1_monthly_emerging_results.csv), subject to rounding.
+Notes: 3,315 country-months, 14 emerging economies, February 2002--January 2022. WGI and all controls are lagged one month. Controls are changes in the named variables, except log VIX, which is in levels; financial dev. denotes financial development. Country-clustered standard errors are in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
 
-The next-quarter model tests a later exchange-rate response but finds no significant GPR main or interaction coefficients at 10%. Table 6 reports the corresponding exchange-rate regressions. Instead of the monthly outcome, the dependent variable is the change in log REER in the following quarter. The six columns again separate governance dimensions and report the GPR, WGI and interaction estimates with clustered standard errors. This specification asks whether the relationship with geopolitical risk appears at a later horizon than in the monthly model. This result is consistent with imprecise estimates and should not be interpreted as proof that delayed responses are absent.
+The next-quarter model tests a later exchange-rate response but finds no significant GPR main or interaction coefficients at 10%. Table 6 reports the corresponding exchange-rate regressions. Instead of the monthly outcome, the dependent variable is the change in log REER in the following quarter. The six columns again separate governance dimensions and report the GPR, WGI and interaction estimates with clustered standard errors. This specification asks whether the relationship with geopolitical risk appears at a later horizon than in the monthly model.
 
 ```{=latex}
 \Needspace{2.3in}
@@ -337,13 +351,11 @@ The next-quarter model tests a later exchange-rate response but finds no signifi
 | WGI×GPR | $-0.000436$ | $0.000767$ | $-0.00102$ | $-0.000228$ | $-0.00159$ | $-0.000800$ |
 |  | $(0.00269)$ | $(0.00300)$ | $(0.00421)$ | $(0.00310)$ | $(0.00336)$ | $(0.00276)$ |
 
-Notes: 1,104 country-quarters, 14 emerging economies, GPR quarters 2002-Q2--2022-Q1. Country-clustered standard errors are in parentheses. The cited quarterly result CSV was not found; estimates are transcribed from the results document.
-
-The monthly GPR main coefficients are not significant at 10%. However, contrary to the introduction's broad statement about interactions, the voice-and-accountability interaction is negative and significant at 10%; government effectiveness and regulatory quality also have positive WGI main coefficients significant at 5% and 10%, respectively. A delayed response is one possible explanation for weak contemporaneous GPR estimates, not a finding established by these regressions. None of the next-quarter GPR or interaction coefficients is significant at 10%.
+Notes: 1,104 country-quarters, 14 emerging economies, GPR quarters 2002-Q2--2022-Q1. Country-clustered standard errors are in parentheses.
 
 ### Annual REER estimates
 
-At annual frequency, GPR is significantly associated with REER changes at a WGI score of zero, but the interactions are not significant at 10%. Table 7 presents annual exchange-rate regressions for the six governance dimensions. The outcome is the annual change in mean log REER, and the explanatory variables include average standardized GPR, governance, their interaction and controls. This specification extends the baseline comparison to a longer frequency, where relationships may differ from monthly or next-quarter estimates. The GPR coefficient is negative in every column at a WGI score of zero. The table therefore provides limited evidence about moderation and cannot establish either a causal effect or the absence of buffering.
+At annual frequency, GPR is significantly associated with REER changes at a WGI score of zero, but the interactions are not significant at 10%. This result echoes our visualized correlation between GPR--REER and WGI using an annual data treatment. Table 7 presents annual exchange-rate regressions for the six governance dimensions. The outcome is the annual change in mean log REER, and the explanatory variables include average standardized GPR, governance, their interaction and controls. The GPR coefficient is negative in every column at a WGI score of zero.
 
 : Annual REER regressions {#tbl-reer-annual}
 
@@ -356,88 +368,99 @@ At annual frequency, GPR is significantly associated with REER changes at a WGI 
 | WGI×GPR | $0.00461$ | $0.000715$ | $-0.00237$ | $-0.00219$ | $0.00358$ | $0.00651$ |
 |  | $(0.00570)$ | $(0.00639)$ | $(0.00744)$ | $(0.00565)$ | $(0.00778)$ | $(0.00627)$ |
 
-Notes: 273 country-years, 14 emerging economies, 2002--2021. Clustered standard errors in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. The cited annual result CSV was not found; estimates are taken from the supplied REER results document.
+Notes: 273 country-years, 14 emerging economies, 2002--2021. Clustered standard errors in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
 
-GPR is negative and significant in all six annual specifications at a WGI score of zero; none of the interactions is significant at 10%. These associations do not establish causal responses or prove that buffering is absent.
+The absence of significant annual interactions motivates the two proposed channel tests described in the introduction. One possible hypothesis is that another model variable is associated with the interaction and influences its estimated coefficient. The following regressions examine the proposed outcomes but do not establish an indirect effect on REER.
 
-The absence of significant annual interactions motivates the two proposed channel tests described in the introduction. One possible hypothesis is that another model variable is associated with the interaction and influences its estimated coefficient. The supplied correlation document does not report a correlation between debt/GDP and the GPR--WGI interaction, so that claim cannot be assessed from these files. The following regressions examine the proposed outcomes but do not establish an indirect effect on REER.
+## Channel 1: Debt/GDP Percentage Change and Capital Inflows
 
-## Channel 1: Debt/GDP and Capital Flows
+### Debt/GDP Percentage Change
 
-### Debt/GDP
-
-The first channel test examines whether GPR and institutional quality are associated with changes in public debt relative to GDP. The annual control-outcome model in the REER results uses the change in the debt-to-GDP ratio as the dependent variable:
+The first channel test examines whether GPR and institutional quality are associated with the annual percentage change in the debt-to-GDP ratio. The presentation's model is:
 
 $$
-\Delta DebtGDP_{i,t}=\alpha_i+\beta_1\overline{GPR}^{z}_{i,t}
+100\frac{DebtGDP_{i,t}-DebtGDP_{i,t-1}}{DebtGDP_{i,t-1}}
+=\alpha_i+\beta_1\overline{GPR}^{z}_{i,t}
 +\beta_2 WGI_{i,t}
 +\beta_3(WGI_{i,t}\times\overline{GPR}^{z}_{i,t})
-+\gamma'X^{(-debt)}_{i,t}+\varepsilon_{i,t}.
++\varepsilon_{i,t}.
 $$ {#eq-debt}
 
-Here $\Delta DebtGDP$ is the annual difference in the debt-to-GDP ratio, and $X^{(-debt)}$ contains the other annual controls from the REER model. The regression includes country fixed effects and country-clustered standard errors. It covers the same 273 country-years and 14 countries as the annual REER model. Its principal estimates are shown below.
+Here $DebtGDP$ is the public debt-to-GDP ratio. The outcome is its year-on-year percentage change, rather than a change in percentage points. The regression has no additional controls; it includes country fixed effects and country-clustered standard errors. It covers 300 country-years and 15 economies, a different sample from the annual REER model.
 
-Five debt/GDP interactions are negative and significant at the 10% level. Table 8 changes the outcome from REER to the annual change in public debt relative to GDP. It reports separate estimates for each governance dimension, retaining geopolitical risk, WGI and their interaction, together with the other model controls. The purpose is to examine whether the public-sector debt burden is associated with risk and institutions before considering capital flows. The control-of-corruption interaction is not significant at 10%. These results concern changes in the debt ratio, not a direct measure of capital flows, and do not demonstrate transmission to exchange rates.
+Five debt/GDP interactions are negative and significant at the 10% level. Table 8 changes the outcome from REER to the annual percentage change in public debt relative to GDP. It reports separate estimates for each governance dimension, retaining geopolitical risk, WGI and their interaction without the baseline controls. The purpose is to examine whether the public-sector debt burden is associated with risk and institutions before considering capital inflows. The control-of-corruption interaction is not significant at 10%. These results concern the debt ratio, not a direct measure of inflows, and do not demonstrate transmission to exchange rates.
 
 ```{=latex}
 \Needspace{2.3in}
 ```
-: Annual debt/GDP change regression {#tbl-debt-interaction}
+: Annual debt/GDP percentage-change regression {#tbl-debt-interaction}
 
 | Variable | VA | PS | GE | RQ | RL | CC |
 |:------|----:|----:|----:|----:|----:|----:|
-| GPR | $-0.624$ | $-1.50^{*}$ | $0.261$ | $0.303$ | $-0.834$ | $-0.589$ |
-|  | $(0.607)$ | $(0.710)$ | $(0.678)$ | $(0.713)$ | $(0.626)$ | $(0.593)$ |
-| WGI | $-2.91^{*}$ | $0.0359$ | $1.88$ | $-1.06$ | $-3.14$ | $-0.802$ |
-|  | $(1.59)$ | $(1.48)$ | $(1.25)$ | $(2.17)$ | $(2.20)$ | $(1.99)$ |
-| WGI×GPR | $-2.06^{***}$ | $-1.76^{**}$ | $-2.82^{**}$ | $-2.43^{*}$ | $-2.34^{*}$ | $-1.81$ |
-|  | $(0.521)$ | $(0.656)$ | $(1.01)$ | $(1.15)$ | $(1.31)$ | $(1.10)$ |
+| GPR | $-2.52$ | $-6.16^{***}$ | $0.0107$ | $-0.782$ | $-3.77^{**}$ | $-3.18^{**}$ |
+|  | $(1.90)$ | $(1.30)$ | $(1.86)$ | $(2.46)$ | $(1.28)$ | $(1.32)$ |
+| WGI | $-2.28$ | $1.53$ | $10.5^{**}$ | $-5.30$ | $-5.98$ | $1.23$ |
+|  | $(5.47)$ | $(2.88)$ | $(3.91)$ | $(6.98)$ | $(7.19)$ | $(5.49)$ |
+| WGI×GPR | $-5.16^{**}$ | $-5.97^{***}$ | $-10.1^{**}$ | $-6.95^{*}$ | $-6.16^{**}$ | $-5.00$ |
+|  | $(2.06)$ | $(1.65)$ | $(3.42)$ | $(3.39)$ | $(2.82)$ | $(3.53)$ |
 
-Notes: Country-clustered standard errors in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. These estimates use the annual **change** in debt/GDP, not the annual **percentage change** reported for a different sample in the branch 14 presentation. The cited control-outcome CSV was not found; estimates are taken from the supplied results document. These associations do not establish debt/GDP as a causal transmission channel.
+Notes: 300 country-years, 15 emerging economies, 2002--2021. Country-clustered standard errors in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. No additional controls are included. Estimates are from the [percentage-change results](../output/model1_annual_emerging_debt_pct_results.csv), consistent with the presentation. These associations do not establish debt/GDP as a causal transmission channel.
 
-Five interaction coefficients are negative and significant at 10%, whereas the GPR main coefficient is significant only in the political-stability specification. That coefficient is negative at a political-stability score of zero, indicating a lower change in debt/GDP at that score rather than the increase suggested in the introduction. It may seem counterintuitive if higher geopolitical risk is expected to increase public debt burdens. Its interpretation is conditional: the GPR association at another WGI score also depends on the interaction coefficient. One possible explanation is that emerging economies' public financing structures and borrowing constraints shape governments' responses to risk. Changes in GDP can also affect the debt ratio independently of borrowing. These explanations are hypotheses, not mechanisms established by the regression.
+Five interaction coefficients are negative and significant at 10%. The GPR main coefficient is negative and significant in the political-stability, rule-of-law and control-of-corruption specifications at a WGI score of zero, rather than only in the political-stability specification as stated in the introduction. A negative coefficient indicates a lower percentage change in debt/GDP at that score, not the increase suggested in the introduction. The GPR association at another WGI score also depends on the interaction coefficient. Public financing structures and borrowing constraints may shape governments' responses to risk, and changes in GDP can affect the ratio independently of borrowing. These are hypotheses, not mechanisms established by the regression.
 
 The debt/GDP result reflects public financing conditions rather than directly measuring private investors' risk and return assessments. Debt/GDP captures a public-sector dimension of financial exposure: it compares outstanding government debt with the size of the economy. Changes in this ratio can reflect government borrowing and repayment as well as changes in GDP, so it is not itself a measure of public capital flows. Geopolitical risk and institutional quality may be associated with fiscal pressures and borrowing conditions, potentially affecting this public debt burden.
 
-Capital flows provide a complementary perspective on cross-border investment. In particular, private investors may adjust their holdings of domestic assets as geopolitical risk changes their assessment of potential losses or expected returns. Stronger institutions could influence those assessments by shaping confidence in policy, property rights and contract enforcement. Such investment decisions may affect demand for domestic currency and, consequently, exchange rates. Nevertheless, capital flows can also involve public actors, and the flow regressions do not directly measure investors' risk assessments or returns; the proposed transmission mechanism is not established by these associations alone.
+Capital inflows provide a complementary perspective on cross-border investment. In particular, private investors may adjust their holdings of domestic assets as geopolitical risk changes their assessment of potential losses or expected returns. Stronger institutions could influence those assessments by shaping confidence in policy, property rights and contract enforcement. Such investment decisions may affect demand for domestic currency and, consequently, exchange rates. Nevertheless, flows can also involve public actors, and the regressions do not directly measure investors' risk assessments or returns; the proposed transmission mechanism is not established by these associations alone.
 
-### Capital Flows
+### Capital Inflows
 
-**Significant result overview.** The annual capital-flow specifications have no statistically significant GPR--WGI interactions, although some GPR and WGI main coefficients are significant. The separately reported capital-inflow specification has one interaction significant at the 10% level, an exception to the introduction's general statement about annual capital-flow interactions. The corresponding script and result CSVs are available, but the regressions have not been independently rerun for this paper.
+**Significant result overview.** The presentation's quarterly flow model has no statistically significant GPR--WGI interactions. The separately reported annual capital-inflow model has one interaction significant at the 10% level, an exception to the introduction's general statement about annual inflow interactions.
 
-**Theoretical explanation.** Geopolitical risk may affect cross-border capital flows, while institutional quality could alter investors' responses. A regression of flows on GPR and WGI does not alone establish that flows transmit an effect to REER.
+**Theoretical explanation.** Geopolitical risk may affect cross-border capital inflows, while institutional quality could alter investors' responses. A regression of flows on GPR and WGI does not alone establish that flows transmit an effect to REER.
 
-**Empirical model.** For both annual flow outcomes, the working model is:
+**Empirical model.** The presentation's quarterly model uses a signed flow outcome:
 
 $$
-\bar{y}_{i,t}=\alpha_i+\beta_1\overline{GPR}^{z}_{i,t}
-+\beta_2 WGI_{i,t}
-+\beta_3(WGI_{i,t}\times\overline{GPR}^{z}_{i,t})
-+\gamma'X_{i,t}+\varepsilon_{i,t}.
+SF_{i,q}=\alpha_i+\beta_1 GPR^{z,Q}_{i,q}
++\beta_2 \widetilde{WGI}_{i,q-1}
++\beta_3(\widetilde{WGI}_{i,q-1}\times GPR^{z,Q}_{i,q})
++\gamma'X_{i,q-1}+\varepsilon_{i,q}.
 $$ {#eq-flow}
 
-Here $\bar{y}_{i,t}$ is the annual mean flow, $\overline{GPR}^{z}_{i,t}$ is the annual mean of monthly standardized GPR, $WGI_{i,t}$ is one current-year governance score, and $\alpha_i$ is a country fixed effect. Country-clustered standard errors are used. Controls include changes in the annual means of the policy rate, inflation, log oil prices, log global economic policy uncertainty, financial development and debt/GDP, plus the annual mean of log VIX. The capital-flow outcome is the annual mean of quarterly flows in million US dollars.
+Here $SF_{i,q}$ is the quarterly signed flow in million US dollars. The quarterly average of raw GPR is standardized within country over the estimation sample, denoted $GPR^{z,Q}$, and $\widetilde{WGI}$ is the lagged governance score centered on its estimation-sample mean. The controls are lagged one quarter and the regression includes country fixed effects and country-clustered standard errors. The presentation interprets negative flow values as inflows; the source workbook is labeled capital outflow, so the sign convention requires verification.
 
-The annual capital-flow model finds no significant GPR--WGI interactions at the 10% level. Table 9 reports the model using a separate cross-border flow series. Each column shows the estimated relationship with geopolitical risk, one governance indicator and their interaction, with country fixed effects and controls included in the underlying regression. The outcome is the annual average of quarterly flows in million US dollars. The table addresses whether the risk--flow association varies with institutions, a possible part of the proposed financial channel. Several conditional main coefficients are significant. The nine-country sample is smaller than the REER sample and warrants caution when comparing results.
+The quarterly flow model finds no significant GPR--WGI interactions at the 10% level. Table 9 reports the presentation's model using the separate signed cross-border flow series. Each column shows the estimated relationship with geopolitical risk, one governance indicator and their interaction, with country fixed effects and lagged controls. The outcome is the quarterly flow in million US dollars. The table addresses whether the risk--flow association varies with institutions, a possible part of the proposed financial channel. Its 16-country sample differs from the annual REER sample and warrants caution when comparing results.
 
-: Annual capital-flow estimates reported in the working results {#tbl-capital-flow}
+```{=latex}
+\Needspace{3in}
+```
+: Quarterly signed-flow estimates for the inflow channel {#tbl-capital-flow}
 
 | Variable | VA | PS | GE | RQ | RL | CC |
 |:------|----:|----:|----:|----:|----:|----:|
-| GPR | $1610$ | $2080^{***}$ | $909$ | $2100$ | $1860^{*}$ | $1690^{*}$ |
-|  | $(907)$ | $(419)$ | $(976)$ | $(1420)$ | $(936)$ | $(758)$ |
-| WGI | $-3350$ | $-1790$ | $-9690^{***}$ | $-3930$ | $-1980$ | $-4830$ |
-|  | $(2460)$ | $(1840)$ | $(2800)$ | $(2860)$ | $(2610)$ | $(3270)$ |
-| WGI×GPR | $944$ | $375$ | $1010$ | $-824$ | $303$ | $-143$ |
-|  | $(1960)$ | $(886)$ | $(1630)$ | $(1820)$ | $(788)$ | $(936)$ |
+| GPR | $276.22$ | $271.57$ | $216.52$ | $278.21$ | $301.47$ | $270.79$ |
+|  | $(0.206)$ | $(0.199)$ | $(0.317)$ | $(0.224)$ | $(0.174)$ | $(0.243)$ |
+| WGI | $-4604.59^{**}$ | $-949.99$ | $-4469.47^{**}$ | $-2839.09$ | $-3831.84$ | $-4202.39^{**}$ |
+|  | $(0.035)$ | $(0.436)$ | $(0.044)$ | $(0.114)$ | $(0.158)$ | $(0.021)$ |
+| WGI×GPR | $30.01$ | $-245.80$ | $3.71$ | $-176.89$ | $-185.53$ | $-114.13$ |
+|  | $(0.926)$ | $(0.345)$ | $(0.991)$ | $(0.577)$ | $(0.439)$ | $(0.610)$ |
 
-Notes: 173 country-years, nine emerging economies, 2002--2021; one regression per WGI dimension. Country-clustered standard errors are in parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. Source: [working results](../1.%20Source%20of%20Truth/result_working.md) and [result CSV](../output/model1_annual_emerging_capital_flow_results.csv).
+Notes: 926 country-quarters, 16 economies, 2000-Q2--2023-Q4; one regression per WGI dimension. Country-clustered $p$-values are in parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. Source: [branch 14 quarterly results](https://github.com/ivantht/econ4999b_research/blob/14-ppt/output/capital_flow_wgi_results_all6.csv).
 
-**Result analysis.** In the working results, political-stability GPR is positive and significant at 1%, and the rule-of-law and control-of-corruption GPR coefficients are positive at 10%. Government effectiveness has a negative WGI coefficient significant at 1%. These main effects are conditional on the other interacted variable being zero. All six interaction estimates are statistically insignificant at 10%; this does not prove that buffering is absent.
+**Result analysis.** None of the quarterly GPR or interaction coefficients is significant at 10%. Voice and accountability, government effectiveness, and control of corruption have negative WGI coefficients significant at 5%, conditional on GPR being zero. The GPR coefficients are conditional on WGI being at its sample mean. The presentation interprets negative flow values as inflows, but this interpretation depends on the unverified sign convention.
 
-The [capital-inflow results](../1.%20Source%20of%20Truth/final/result_portfolioinflow.md) instead use the annual mean of monthly gross capital inflows, in billion US dollars. The sample comprises 212 country-years across 14 emerging economies, 2002--2021. An observation requires all twelve monthly flows. Coverage differs by country, including partial security coverage for some economies; the outcome is not directly comparable in scale or sample to the capital-flow table.
+The [capital-inflow results](../1.%20Source%20of%20Truth/final/result_portfolioinflow.md) use the annual mean of monthly gross capital inflows, in billion US dollars. The sample comprises 212 country-years across 14 emerging economies, 2002--2021. An observation requires all twelve monthly flows. Coverage differs by country, including partial security coverage for some economies; the outcome is not directly comparable in scale or sample to the quarterly signed-flow table. The annual model uses:
 
-A separate capital-inflow model finds one significant interaction, qualifying the broader statement that annual flow interactions are insignificant. Table 10 examines annual capital inflows rather than the separate capital-flow measure. The dependent variable is the annual mean of monthly foreign-investor capital inflows, expressed in billion US dollars. As in the preceding model, each column includes one governance measure, geopolitical risk, their interaction, controls and country fixed effects. This analysis offers a more specific view of investment in domestic securities as a potential channel. The voice-and-accountability interaction is negative and significant at 10%, whereas the other interactions are not. Differences in units, coverage and sample size mean that these coefficients should not be compared directly with those in Table 9.
+$$
+\overline{CI}_{i,t}=\alpha_i+\beta_1\overline{GPR}^{z}_{i,t}
++\beta_2 WGI_{i,t}
++\beta_3(WGI_{i,t}\times\overline{GPR}^{z}_{i,t})
++\gamma'X_{i,t}+\varepsilon_{i,t}.
+$$
+
+Here $\overline{CI}_{i,t}$ is the annual mean of monthly capital inflows, $\overline{GPR}^{z}_{i,t}$ is the annual mean of monthly standardized GPR, and $WGI_{i,t}$ is a current-year governance score. The model uses country fixed effects, country-clustered standard errors and the annual controls described in the REER model.
+
+A separate capital-inflow model finds one significant interaction, qualifying the broader statement that annual flow interactions are insignificant. Table 10 examines annual capital inflows rather than the separate quarterly signed-flow measure. The dependent variable is the annual mean of monthly foreign-investor capital inflows, expressed in billion US dollars. Each column includes one governance measure, geopolitical risk, their interaction, annual controls and country fixed effects. This analysis offers a more specific view of investment in domestic securities as a potential channel. The voice-and-accountability interaction is negative and significant at 10%, whereas the other interactions are not. Differences in timing, units, coverage and sample size mean that these coefficients should not be compared directly with those in Table 9.
 
 ```{=latex}
 \Needspace{3in}
@@ -457,7 +480,7 @@ Notes: Country-clustered standard errors in parentheses; $^{*}p<0.10$, $^{**}p<0
 
 The voice-and-accountability interaction is negative and significant at 10%; the other five interactions and all six GPR main coefficients are not significant at 10%. The rule-of-law and control-of-corruption WGI main coefficients are positive and significant at 10%, conditional on GPR being zero.
 
-The working file also reports correlations between each country's annual GPR--capital-flow correlation and its average WGI score, ranging from $0.058$ to $0.524$ across the six dimensions for nine countries. The accompanying [scatter plots](../output/correlation_annual_gpr_capital_flow_and_wgi_emerging.html) plot those country-level correlations against average WGI; they do **not** plot capital flow against the GPR--WGI interaction. These descriptive correlations are not regression interaction estimates.
+The working file also reports correlations between each country's annual GPR--signed-flow correlation and its average WGI score, ranging from $0.058$ to $0.524$ across the six dimensions for nine countries. The accompanying [scatter plots](../output/correlation_annual_gpr_capital_flow_and_wgi_emerging.html) plot those country-level correlations against average WGI; they do **not** plot inflows against the GPR--WGI interaction. The signed-flow source and its sign convention require the qualification noted above. These descriptive correlations are not regression interaction estimates.
 
 For capital inflows, the comparable cross-country correlations are negative across all six WGI dimensions, ranging from $-0.633$ for voice and accountability to $-0.321$ for political stability. Each country name represents its GPR--inflow correlation and its 2000 and 2002--2023 average WGI; countries contribute different numbers of annual observations. These cross-country associations are not estimates of the regression interaction.
 
@@ -489,7 +512,7 @@ Table 11 presents a descriptive comparison between average governance and each c
 
 ![Government effectiveness](paper_figures/inflow_ge.png){#fig-inflow-ge width=72%}
 
-Annual GPR--capital-inflow correlation and average WGI across 14 emerging economies (1 of 2). Name positions are approximate where labels are shifted to avoid overlap.
+Annual GPR--capital-inflow correlation and average WGI across 14 emerging economies (1 of 2).
 :::
 
 ```{=latex}
@@ -504,7 +527,7 @@ Annual GPR--capital-inflow correlation and average WGI across 14 emerging econom
 
 ![Control of corruption](paper_figures/inflow_cc.png){#fig-inflow-cc width=72%}
 
-Annual GPR--capital-inflow correlation and average WGI across 14 emerging economies (2 of 2). Name positions are approximate where labels are shifted to avoid overlap.
+Annual GPR--capital-inflow correlation and average WGI across 14 emerging economies.
 :::
 
 ```{=latex}
@@ -512,27 +535,27 @@ Annual GPR--capital-inflow correlation and average WGI across 14 emerging econom
 \captionsetup[subfigure]{labelformat=parens,textformat=simple}
 ```
 
-The requested scatter plot of capital flow against the GPR--WGI interaction was not found in the supplied results; the plots above and in the working file show different quantities.
+The requested scatter plot of capital inflow against the GPR--WGI interaction was not found in the supplied results; the plots above and in the working file show different quantities.
 
-**Connection to the main topic.** The evidence does not establish a capital-flow transmission mechanism to REER. The small number of country clusters and differences in flow coverage require particular caution.
+**Connection to the main topic.** The evidence does not establish a capital-inflow transmission mechanism to REER. The small number of country clusters and differences in flow coverage require particular caution.
 
-## Channel 2: Capital-flow Volatility
+## Channel 2: Capital-inflow Volatility
 
-**Significant result overview.** The capital-flow volatility channel shows no significant GPR--WGI interactions across the three reported frequencies. The latest branch 14 presentation reports monthly, quarterly and annual volatility regressions for 14 emerging economies. Government effectiveness has a positive main coefficient significant at 10% monthly and at 5% quarterly and annually; annual GPR is negative and significant at 5% in that specification. The negative GPR result cited in the introduction is therefore specific to the annual government-effectiveness model, conditional on a WGI score of zero. These are presentation-reported estimates whose underlying result files have not been located.
+**Significant result overview.** The capital-inflow volatility channel shows no significant GPR--WGI interactions across the three reported frequencies. The latest branch 14 presentation reports monthly, quarterly and annual volatility regressions for 14 emerging economies. Government effectiveness has a positive main coefficient significant at 10% monthly and at 5% quarterly and annually; annual GPR is negative and significant at 5% in that specification. The negative GPR result cited in the introduction is therefore specific to the annual government-effectiveness model, conditional on a WGI score of zero. These are presentation-reported estimates whose underlying result files have not been located.
 
-**Theoretical explanation.** Institutional quality could affect how capital flows respond to geopolitical shocks. Volatility of capital inflows is distinct from the level of capital flows analyzed in Channel 1.
+**Theoretical explanation.** Institutional quality could affect how capital inflows respond to geopolitical shocks. Volatility of capital inflows is distinct from the flow levels analyzed in Channel 1.
 
 **Empirical model.** The presentation defines monthly volatility as the three-month rolling standard deviation of capital inflows, in billion US dollars. Quarterly and annual outcomes are means of the monthly volatility measures within the period. Its specification is:
 
 $$
-CFV_{i,t}=\alpha_i+\beta_1 GPR^z_{i,t}+\beta_2 WGI_{i,s}
+CIV_{i,t}=\alpha_i+\beta_1 GPR^z_{i,t}+\beta_2 WGI_{i,s}
 +\beta_3(WGI_{i,s}\times GPR^z_{i,t})
 +\gamma'X_{i,t-1}+\varepsilon_{i,t}.
 $$ {#eq-volatility}
 
-Here $CFV$ is the relevant volatility measure, $\alpha_i$ is a country fixed effect, and $X$ denotes the controls. Monthly and quarterly WGI use $s=t-1$; annual WGI uses $s=t$. The tables report country-clustered inference.
+Here $CIV$ is the capital-inflow volatility measure, $\alpha_i$ is a country fixed effect, and $X$ denotes the controls. Monthly and quarterly WGI use $s=t-1$; annual WGI uses $s=t$. The tables report country-clustered inference.
 
-Monthly capital-flow volatility does not show a significant institutional interaction, although government effectiveness has a significant positive main coefficient. Table 12 reports the presentation's monthly capital-inflow volatility regressions. Volatility is measured as the rolling three-month standard deviation of monthly inflows, rather than the level of inflows. Each column considers a separate governance dimension and includes geopolitical risk, governance, their interaction and controls. The table asks whether the association between risk and short-term flow volatility differs with institutional quality. The government-effectiveness coefficient is significant at 10% when GPR is zero. Parentheses contain clustered p-values, not standard errors, and the underlying result files have not been located.
+Monthly capital-inflow volatility does not show a significant institutional interaction, although government effectiveness has a significant positive main coefficient. Table 12 reports the presentation's monthly capital-inflow volatility regressions. Volatility is measured as the rolling three-month standard deviation of monthly inflows, rather than the level of inflows. Each column considers a separate governance dimension and includes geopolitical risk, governance, their interaction and controls. The table asks whether the association between risk and short-term flow volatility differs with institutional quality. The government-effectiveness coefficient is significant at 10% when GPR is zero. Parentheses contain clustered p-values, not standard errors, and the underlying result files have not been located.
 
 ```{=latex}
 \Needspace{3in}
@@ -594,9 +617,11 @@ Two other monthly specifications in the repository cover different samples of 10
 
 # Conclusion
 
-In this paper, we investigate whether stronger institutional quality provides protection to emerging market exchange rates under geopolitical shocks. After taking the mean of WGIs, REER shows a stronger correlation with lagged annual GPR. Based on this annual convention, we show that geopolitical risk has a significant effect on exchange rate movements in emerging markets. However, we do not identify any significant interactions between WGIs and GPR.
+In this paper, we investigate whether stronger institutional quality provides protection to emerging market exchange rates under geopolitical shocks. After taking the mean of WGIs, REER shows a stronger correlation with lagged annual GPR. Based on this annual convention, we show that geopolitical risk has a significant effect on exchange rate movements in emerging markets. However, we do not identify any significant interactions between WGIs and GPR in the annual REER models.
 
 We then pivot our study to the "public-debt channel" and the "capital flow volatility channel." As for the public-debt channel, the debt-to-GDP ratio model shows that five interactions are significantly negative. In contrast, the results from the capital flow volatility channel are unanimously insignificant, indicating that we cannot conclude that there is an observable cushioning effect from institutional quality.
+
+Our models examine the same interaction across exchange rates, debt, capital inflows and inflow volatility. Although intuition suggests institutions may shape responses to geopolitical risk, most interaction estimates are not statistically significant. The significant debt interactions and isolated results in other specifications do not by themselves establish that institutions cushion exchange rates.
 
 # References {.unnumbered}
 

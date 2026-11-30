@@ -6,6 +6,20 @@ Record substantive edits as the paper develops. Add a row for each change and li
 
 | Date | Paper section | Edit or decision | Reason / supporting source | Status |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 | Abstract, introduction and conclusion | Added the shared motivation for testing GPR--WGI interactions across models and qualified the findings; narrowed two broad interaction claims to their supported models. | User request; significant debt and isolated REER and inflow interactions are retained. | Completed |
+| 2026-11-30 | Annual REER findings | Removed "with" from the sentence comparing the result with the visualized correlation. | User request. | Completed |
+| 2026-11-30 | Annual REER findings | Added the requested comparison with the annual correlation and removed the specified sentences and paragraph. | User request; descriptive correlations and regression interactions measure different quantities. | Completed |
+| 2026-11-30 | Findings Table 6 | Removed the requested sentence about the quarterly result CSV. | User request. | Completed |
+| 2026-11-30 | Findings baseline | Removed the requested monthly-results note, next-quarter caveat, and post-table results paragraph. | User request. | Completed |
+| 2026-11-30 | Findings baseline | Renamed Section 4.3 and replaced the prose before Table 5 with the user's text. | User request. | Completed |
+| 2026-11-30 | Findings correlations and Table 5 | Removed the requested post-table paragraph and increased space above the controls heading. | User request. | Completed |
+| 2026-11-30 | Findings correlations | Renamed Section 4.2 to Visualizing Correlations between GPR-REER and WGI. | User request. | Completed |
+| 2026-11-30 | Correlation figures and PDF links | Updated the scatterplot wording, removed label-position notes, restored Figure 2's second-part label, and made PDF links black. | User request. | Completed |
+| 2026-11-30 | Findings correlations | Restored the four paragraphs before Table 4 and removed the requested text from both continued-figure captions. | User request. | Completed |
+| 2026-11-30 | Findings correlations | Replaced the four paragraphs before Table 4 with a concise description of the correlation. | User request. | Completed |
+| 2026-11-30 | Findings correlations | Replaced the text before Table 4 with the user's explanation of the scatterplots, comparisons and possible delayed response. | User request. | Completed |
+| 2026-11-30 | Findings methodology | Added the requested channel motivation and revised the Figure 1 transition, retaining the causal limitation. | User request. | Completed |
+| 2026-11-30 | Findings | Replaced the debt level-change results with the presentation's percentage-change model, used the branch 14 quarterly flow estimates, clarified inflow notation and the signed-flow source, and verified REER timing and controls. | User request; branch 14 slides and result files. | Completed; quarterly flow sign convention requires verification |
 | 2026-11-29 | Findings | Added evidence-aligned topic sentences connecting the introduction's correlation, REER, debt, capital-flow and volatility points to their results. | User request; retained qualifications for claims not supported by the reported estimates. | Completed |
 | 2026-11-29 | Findings | Reordered REER correlations ahead of the frequency-specific baseline models, followed by debt, capital flows and volatility; updated table references and qualified differences from the unchanged introduction. | User request, branch 14 presentation, and reported results. | Completed |
 | 2026-11-29 | Throughout | Replaced visible portfolio terminology with capital terminology while retaining distinctions between the flow series. | User request. | Completed |
