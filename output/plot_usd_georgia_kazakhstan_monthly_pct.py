@@ -1,9 +1,12 @@
-"""Monthly USD exchange rate change for Georgia and Kazakhstan: USD per local unit.
+"""Monthly local-currency-per-USD exchange rate change for Georgia and Kazakhstan.
 
-Input is a daily quote file. The series used here is USD per unit of local
-currency (USD_per_GEL, USD_per_KZT), so a rise means the local currency
-appreciated against the dollar. Daily quotes are collapsed to a monthly period
-average, matching the convention of cleaned/fx_rate.csv.
+Input is a daily quote file stored as USD per unit of local currency
+(USD_per_GEL, USD_per_KZT). The source is inverted on load so the plotted series
+is local currency per USD (KZT per USD, GEL per USD): a rise means the local
+currency DEPRECIATED against the dollar.
+
+Daily quotes are collapsed to a monthly period average, matching the convention
+of cleaned/fx_rate.csv.
 
 Two charts are produced, each with two stacked panels (one per country):
 
@@ -51,8 +54,8 @@ PNG_MOM = os.path.join(FIG_DIR, "usd_gel_kzt_monthly_pct_change.png")
 
 # (source column, series key, country, axis label)
 COUNTRIES = [
-    ("USD_per_GEL", "GEL", "Georgia", "Georgian lari (GEL)"),
-    ("USD_per_KZT", "KZT", "Kazakhstan", "Kazakhstani tenge (KZT)"),
+    ("USD_per_GEL", "GEL", "Georgia", "Georgian lari (GEL) per USD"),
+    ("USD_per_KZT", "KZT", "Kazakhstan", "Kazakhstani tenge (KZT) per USD"),
 ]
 
 NAVY = "#003049"
@@ -71,8 +74,9 @@ def load_daily():
         raw = list(csv.DictReader(fh))
     rows = [{"date": date.fromisoformat(r["date"])} for r in raw]
     for col, key, _name, _label in COUNTRIES:
+        # Stored as USD per local unit; invert to local currency per USD.
         for r, raw_row in zip(rows, raw):
-            r[key] = float(raw_row[col])
+            r[key] = 1.0 / float(raw_row[col])
     rows.sort(key=lambda r: r["date"])
     return rows
 
@@ -191,9 +195,9 @@ def plot_cumulative(panel_data):
         )
 
         ax.set_title(
-            f"USD per {label}   |   cumulative % change since "
+            f"{label}   |   cumulative % change since "
             f"{levels[0][0]:%b %Y}   |   "
-            f"{levels[0][1]:.5g} -> {levels[-1][1]:.5g} USD per unit",
+            f"{levels[0][1]:.5g} -> {levels[-1][1]:.5g} local units per USD",
             loc="left",
             fontsize=9.5,
             color=NAVY,
@@ -207,8 +211,8 @@ def plot_cumulative(panel_data):
     fig.text(
         0.008,
         0.006,
-        "Monthly period averages of daily quotes, quoted as USD per unit of local currency. "
-        f"Positive = local currency appreciated. Both panels share the same y scale "
+        "Monthly period averages of daily quotes, quoted as local currency per USD. "
+        f"Positive = local currency depreciated. Both panels share the same y scale "
         f"({lo:+.0f}% to {hi:+.0f}%, {TICK_STEP}-point ticks). Shaded window = Feb-Mar 2022.",
         fontsize=7.2,
         color=GREY,
@@ -252,7 +256,7 @@ def plot_month_on_month(panel_data):
                 )
 
         ax.set_title(
-            f"USD per {label}   |   monthly % change   |   "
+            f"{label}   |   monthly % change   |   "
             f"mean {sum(vals)/len(vals):+.2f}%, sd {sd:.2f}%   |   "
             f"{len(vals)} months",
             loc="left",
@@ -268,8 +272,8 @@ def plot_month_on_month(panel_data):
     fig.text(
         0.008,
         0.006,
-        "Monthly period averages of daily quotes, quoted as USD per unit of local currency. "
-        f"Positive = local currency appreciated. Both panels share the same y scale "
+        "Monthly period averages of daily quotes, quoted as local currency per USD. "
+        f"Positive = local currency depreciated. Both panels share the same y scale "
         f"({lo:+.0f}% to {hi:+.0f}%, {TICK_STEP}-point ticks). Shaded window = Feb-Mar 2022.",
         fontsize=7.2,
         color=GREY,
@@ -316,7 +320,7 @@ def plot_single_country(panel_data, lo, hi):
                 )
 
         ax.set_title(
-            f"USD per {label}",
+            f"{label}",
             loc="left",
             fontsize=17,
             color=NAVY,
@@ -342,7 +346,7 @@ def plot_single_country(panel_data, lo, hi):
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
         fig.tight_layout()
         path = os.path.join(
-            FIG_DIR, f"usd_per_{label.split('(')[1].rstrip(')')}_monthly_pct_change.png"
+            FIG_DIR, f"local_per_usd_{label.split('(')[1].split(')')[0]}_monthly_pct_change.png"
         )
         fig.savefig(path, facecolor="white")
         plt.close(fig)

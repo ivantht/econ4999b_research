@@ -148,20 +148,20 @@ November 2026
 ::: {.column width="50%"}
 ::: {.chart-card}
 ::: {.card-label}
-Kazakhstan
+Kazakhstani tenge (KZT) per USD
 :::
 
-![](output/figures/usd_per_KZT_monthly_pct_change.png)
+![](output/figures/local_per_usd_KZT_monthly_pct_change.png)
 :::
 :::
 
 ::: {.column width="50%"}
 ::: {.chart-card}
 ::: {.card-label}
-Georgia
+Georgian lari (GEL) per USD
 :::
 
-![](output/figures/usd_per_GEL_monthly_pct_change.png)
+![](output/figures/local_per_usd_GEL_monthly_pct_change.png)
 :::
 :::
 :::
