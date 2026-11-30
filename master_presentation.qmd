@@ -10,7 +10,7 @@ format:
     embed-resources: true
 ---
 
-## Geopolitical risk, WGI, and the real exchange rate {.cover}
+## Can Institutions Buffer Emerging Market Exchange Rate Movements under Geopolitical Risk? {.cover}
 
 ::: {.cover-content}
 <style>
@@ -112,7 +112,7 @@ format:
 
 ECON 4999B
 
-# Geopolitical risk, WGI, and the real exchange rate
+# Can Institutions Buffer Emerging Market Exchange Rate Movements under Geopolitical Risk?
 
 Research presentation  
 November 2026
@@ -121,7 +121,7 @@ November 2026
 ## Definition of Geopolitical Risk, Institutional Quality and Exchange Rate
 
 ::: {.question-banner}
-**Can WGI serve as a cushion for the exchange rate under geopolitical uncertainty?**
+**Can Institutions Buffer Emerging Market Exchange Rate Movements under Geopolitical Risk?**
 :::
 
 - **Geopolitical Risk**: armed conflict, terrorism, and tension between states — not general economic uncertainty
